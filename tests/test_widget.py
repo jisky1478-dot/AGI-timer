@@ -37,8 +37,9 @@ def test_lines_count_down_and_refuse_without_data():
 def test_reads_real_forecast_file():
     f = json.loads((ROOT / "docs" / "forecast.json").read_text(encoding="utf-8"))
     top, big, _ = widget.lines_for(f, datetime(2026, 12, 10, tzinfo=timezone.utc))
-    if f["status"] == "ok" and f["ensemble"]["p50"] is not None:
-        assert widget.kor_date(f["ensemble"]["p50_date"]) in top
+    status, summary, _ = widget.headline(f)
+    if status == "ok" and summary.get("p50") is not None:
+        assert widget.kor_date(summary["p50_date"]) in top
         assert big.split("일")[0].replace(",", "").isdigit()
 
 
