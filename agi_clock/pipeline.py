@@ -9,7 +9,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from agi_clock import collect, ensemble, labor, schema, trend
+from agi_clock import collect, composite, ensemble, labor, leaderboard, schema, trend
 
 
 def with_dates(summary: dict) -> dict:
@@ -140,6 +140,12 @@ def main(argv: list[str] | None = None) -> dict:
         forecast["labor"] = labor.run(observations, json.loads(labor_cfg.read_text(encoding="utf-8")),
                                       now.date(), horizon=float(definition.get("horizon_year", 2100)))
 
+    comp_cfg = root / "config" / "agi_composite.json"
+    if comp_cfg.exists():  # 보조 정의: 대표 카운트다운(agi-op-v1)과 섞지 않는다
+        forecast["composite"] = composite.run(observations, json.loads(comp_cfg.read_text(encoding="utf-8")))
+    th2 = [o for o in observations if o.metric == "time_horizon_minutes_th2"]
+    forecast["leaderboard"] = leaderboard.build(root / "data" / "raw", th2_observations=th2)
+
     text = json.dumps(forecast, ensure_ascii=False, indent=2)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
@@ -152,6 +158,8 @@ def main(argv: list[str] | None = None) -> dict:
 
     e = forecast["ensemble"]
     print(f"status={forecast['status']} p50={e['p50_date'] if e else None} n_obs={len(observations)}")
+    c = forecast.get("composite") or {}
+    print(f"composite status={c.get('status')} p50={(c.get('summary') or {}).get('p50_date')}")
     return forecast
 
 

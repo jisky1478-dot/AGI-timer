@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from datetime import date, datetime
 from pathlib import Path
 
-ALLOWED_METRICS = {"time_horizon_minutes", "training_compute_flop", "benchmark_score"}
+ALLOWED_METRICS = {"time_horizon_minutes", "time_horizon_minutes_th2", "training_compute_flop", "benchmark_score", "eci"}
 CSV_FIELDS = ["metric", "model", "released", "value", "unit", "benchmark",
               "source_url", "retrieved_at", "raw_sha256"]
 

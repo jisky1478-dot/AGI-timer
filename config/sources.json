@@ -103,6 +103,139 @@
         "value": "Win + tie rate (%)"
       },
       "verification_notes": "Epoch GDPval 페이지: 'We source GDPVal results from the public GDPVal leaderboard.' 즉 Epoch가 직접 측정한 값이 아니라 공개 리더보드(OpenAI 운영) 값을 옮긴 것이다 → 자기보고(Tier 1-S)로 취급. 컬럼 이름에 '(%)'가 있지만 값은 0~1 비율이다(예: GPT-5.2 0.497). 2026-12-10 기준 11행, 마지막 공개일 2025-12-11 → 1년 가까이 새 측정값이 없다. GDPval 논문(arXiv 2510.04374) 표 2의 승률(예: gpt-5 39.0%)과 리더보드 값(gpt-5 medium 34.8%)은 측정 조건이 달라 일치하지 않는다."
+    },
+    {
+      "id": "metr_th_combined_q4_2026",
+      "enabled": true,
+      "publisher": "METR",
+      "url": "https://metr.org/assets/images/q4-2026-capability-update/cad6b5d98261f80c.json",
+      "record_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "metric": "time_horizon_minutes_th2",
+      "unit": "minutes",
+      "scale": 1.0,
+      "format": "json_records",
+      "records_path": "panels.0.tables.0.rows",
+      "where": {
+        "series": "TH1.1 and TH2"
+      },
+      "columns": {
+        "model": "model",
+        "released": "released",
+        "value": "horizon_minutes"
+      },
+      "benchmark": "METR TH1.1+TH2 (50%)",
+      "license_checked": true,
+      "verified_by": "data-collector (Claude Code session)",
+      "verified_on": "2026-12-10",
+      "license": "METR 보고서 그림 하단 표기 'CC-BY · metr.org'. 판 번호는 그림에 없고, METR time-horizons 페이지는 'CC BY 4.0'으로 명시한다 [Inference: 같은 4.0으로 봄].",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (2026-11-20), Figure 10",
+      "verification_notes": "METR Q4 2026 보고서 그림 10의 원자료 JSON. TH1.1(222과제)과 TH2(36과제)를 합친 과제 모음에서 측정한 50% 시간 지평(분). 15개 모델, 공개일 2024-05-13~2026-09-22. 과제 모음에서 가장 긴 기준점은 12,000분(200시간)이라 그 근처 값은 신뢰도가 낮다. TH2 과제 34개 중 31개의 (점수, 시간) 기준은 연구자 추정치다(보고서 2절). 같은 표에 frontier 표시가 있지만 쓰지 않고 파이프라인이 직접 최고 기록 갱신점을 고른다. 독립 평가 기관의 측정(Tier 2)."
+    },
+    {
+      "enabled": true,
+      "publisher": "Epoch AI",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "format": "csv_in_zip",
+      "license_checked": true,
+      "verified_by": "data-collector (Claude Code session)",
+      "verified_on": "2026-12-10",
+      "license": "Creative Commons Attribution 4.0 (zip 안 README: 'free to use, distribute, and reproduce provided the source and authors are credited')",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "scale": 1.0,
+      "id": "epoch_arc_agi_2",
+      "record_url": "https://epoch.ai/benchmarks/arc-agi-2",
+      "metric": "benchmark_score",
+      "unit": "fraction",
+      "zip_member": "arc_agi_2_external.csv",
+      "attribution": "Capabilities & benchmarking (ARC-AGI-2)",
+      "benchmark": "ARC-AGI-2",
+      "columns": {
+        "model": "Model version",
+        "released": "Release date",
+        "value": "Score"
+      },
+      "verification_notes": "파일 이름에 _external이 붙어 있어 Epoch가 직접 돌린 값이 아니라 외부(ARC Prize 공개 리더보드) 값을 옮긴 것이다. 반자율 평가(Semi-Private) 세트, 계산 비용 제한 없음 → ARC Prize 대회(Kaggle, 오프라인, 제한된 GPU) 조건과 다르다. 2026-12-10 기준 317행, 최고 0.958(gpt-6.2-astra xhigh, 2026-11-17). 같은 'Model version'에 리더보드 항목이 2개 이상 붙은 경우가 19개 있다(예: claude-opus-5_max에 Max 0.9042와 High 0.8833). 저장 시 원본 파일의 첫 행을 남기고 나머지는 data/conflicts/에 기록한다(덮어쓰지 않음)."
+    },
+    {
+      "enabled": true,
+      "publisher": "Epoch AI",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "format": "csv_in_zip",
+      "license_checked": true,
+      "verified_by": "data-collector (Claude Code session)",
+      "verified_on": "2026-12-10",
+      "license": "Creative Commons Attribution 4.0 (zip 안 README: 'free to use, distribute, and reproduce provided the source and authors are credited')",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "scale": 1.0,
+      "id": "epoch_simpleqa_verified",
+      "record_url": "https://epoch.ai/benchmarks/simpleqa-verified",
+      "metric": "benchmark_score",
+      "unit": "fraction",
+      "zip_member": "simpleqa_verified.csv",
+      "attribution": "Capabilities & benchmarking (SimpleQA Verified)",
+      "benchmark": "SimpleQA Verified",
+      "columns": {
+        "model": "Model version",
+        "released": "Release date",
+        "value": "Best score (across scorers)"
+      },
+      "verification_notes": "_external가 없는 파일 = Epoch가 직접 실행한 평가(독립 측정). benchmark_metadata.csv가 이 벤치마크의 대표 점수 열로 'Best score (across scorers)'를 지정한다. 값은 정답률(0~1)이며 '오답률(환각률)'은 따로 없다. 2026-12-10 기준 115행, 최고 0.94(claude-fable-5-2 max, 2026-11-09)."
+    },
+    {
+      "enabled": true,
+      "publisher": "Epoch AI",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "format": "csv_in_zip",
+      "license_checked": true,
+      "verified_by": "data-collector (Claude Code session)",
+      "verified_on": "2026-12-10",
+      "license": "Creative Commons Attribution 4.0 (zip 안 README: 'free to use, distribute, and reproduce provided the source and authors are credited')",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "scale": 1.0,
+      "id": "epoch_remote_labor_index",
+      "record_url": "https://epoch.ai/benchmarks/remote-labor-index",
+      "metric": "benchmark_score",
+      "unit": "fraction",
+      "zip_member": "rli_external.csv",
+      "attribution": "Capabilities & benchmarking (Remote Labor Index)",
+      "benchmark": "Remote Labor Index",
+      "columns": {
+        "model": "Model version",
+        "released": "Release date",
+        "value": "Score"
+      },
+      "verification_notes": "외부 값(CAIS·Scale AI 리더보드). 점수 = 자동화율: AI 결과물이 사람 프리랜서 결과물만큼 좋아 '합리적인 의뢰인이 받아들일' 프로젝트 비율(arXiv 2510.26787 3.3절). 평가는 사람이 직접 하며 평가자 간 일치율 94.4%. 2026-12-10 기준 21행, 최고 0.4125(claude-fable-5-2, 2026-11-09)."
+    },
+    {
+      "enabled": true,
+      "publisher": "Epoch AI",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "format": "csv_in_zip",
+      "license_checked": true,
+      "verified_by": "data-collector (Claude Code session)",
+      "verified_on": "2026-12-10",
+      "license": "Creative Commons Attribution 4.0 (zip 안 README: 'free to use, distribute, and reproduce provided the source and authors are credited')",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "scale": 1.0,
+      "id": "epoch_capabilities_index",
+      "record_url": "https://epoch.ai/benchmarks/eci",
+      "metric": "eci",
+      "unit": "index",
+      "zip_member": "epoch_capabilities_index/eci_scores.csv",
+      "attribution": "Epoch Capabilities Index",
+      "benchmark": "ECI",
+      "columns": {
+        "model": "Model",
+        "released": "date",
+        "value": "eci"
+      },
+      "verification_notes": "Epoch가 여러 벤치마크를 IRT로 묶어 만든 단일 능력 지수. 인간 기준선에 맞춘 척도가 아니어서 'AGI 임계값'을 정할 수 없다 → 순위표에만 쓰고 시점 계산에는 쓰지 않는다. 2026-12-10 기준 264개 모델, 최신 공개일 2026-11-20."
     }
   ]
 }

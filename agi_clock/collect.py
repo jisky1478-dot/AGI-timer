@@ -44,17 +44,20 @@ def parse_date(text: str) -> date:
 
 
 def _dig(record, dotted: str):
-    """'metrics.p50_horizon_length.estimate' 같은 점 경로로 값을 꺼낸다. 없으면 None."""
+    """'metrics.p50_horizon_length.estimate' 같은 점 경로로 값을 꺼낸다. 숫자 부분은 목록 순번. 없으면 None."""
     cur = record
     for part in dotted.split("."):
-        if not isinstance(cur, dict) or part not in cur:
+        if isinstance(cur, list) and part.isdigit() and int(part) < len(cur):
+            cur = cur[int(part)]
+        elif isinstance(cur, dict) and part in cur:
+            cur = cur[part]
+        else:
             return None
-        cur = cur[part]
     return cur
 
 
 def iter_rows(text: str, source: dict):
-    """원본을 (model, released, value) 문자열 행으로 바꾼다. 형식: csv(기본), csv_in_zip, yaml_records.
+    """원본을 (model, released, value) 문자열 행으로 바꾼다. 형식: csv(기본), csv_in_zip, yaml_records, json_records.
 
     yaml_records: source["records_path"] 아래의 {키: 레코드} 사전. columns.model이 "<key>"이면
     사전 키를 모델명으로 쓰고, 나머지 컬럼은 레코드 안의 점 경로로 읽는다.
@@ -82,6 +85,18 @@ def iter_rows(text: str, source: dict):
             model = str(key) if cols["model"] == "<key>" else _dig(rec, cols["model"])
             released, value = _dig(rec, cols["released"]), _dig(rec, cols["value"])
             yield tuple("" if v is None else str(v).strip() for v in (model, released, value))
+        return
+    if fmt == "json_records":
+        # METR 보고서 그림 원자료처럼 {..., 목록: [레코드, ...]} 구조. where가 있으면 그 값이 같은 레코드만 쓴다.
+        records = _dig(json.loads(text), source["records_path"])
+        if not isinstance(records, list):
+            raise ValueError(f"records_path '{source['records_path']}' 아래에 레코드 목록이 없음")
+        where = source.get("where", {})
+        for rec in records:
+            if any(str(_dig(rec, k)) != str(v) for k, v in where.items()):
+                continue
+            yield tuple("" if _dig(rec, cols[k]) is None else str(_dig(rec, cols[k])).strip()
+                        for k in ("model", "released", "value"))
         return
     raise ValueError(f"알 수 없는 원본 형식: {fmt}")
 

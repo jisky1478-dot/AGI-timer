@@ -145,6 +145,49 @@ function renderLabor(L) {
   window.addEventListener("resize", () => { clearTimeout(t2); t2 = setTimeout(() => drawLaborChart(L), 150); });
 }
 
+const fmtVal = (v, unit) => unit === "minutes"
+  ? (v >= 120 ? `${Math.round(v / 60).toLocaleString("ko-KR")}시간` : `${Math.round(v)}분`)
+  : `${(v * 100).toFixed(1).replace(/\.0$/, "")}%`;
+const whenText = (s) => s.status === "reached"
+  ? `${korMonth(s.first_reached.released)} 이미 넘음`
+  : (s.summary && s.summary.p50_date ? `${korMonth(s.summary.p50_date)}` : "2100년 이후");
+
+function renderComposite(C) {
+  if (!C || !C.components) return;
+  if (C.status === "ok") {
+    const s = C.summary;
+    const bind = Object.entries(C.binding_share).sort((a, b) => b[1] - a[1])[0];
+    const bindLabel = C.components.find((c) => c.id === bind[0]).label;
+    $("composite-lead").innerHTML = `AGI 정의 논문들이 제시한 기준을 공개 벤치마크 네 개로 옮겨, 넷이 <strong>모두</strong> 기준을 넘는 시점을 따로 계산했습니다. 중앙값은 <strong>${esc(korDate(s.p50_date))}</strong>, 80% 구간은 ${esc(korDate(s.p10_date))}부터 ${esc(korDate(s.p90_date) || "2100년 이후")}까지이고, 2100년까지 도달할 확률은 ${pct(s.p_by_horizon)}입니다. 가장 늦게 넘을 것으로 보이는 항목은 ‘${esc(bindLabel)}’입니다(표본의 ${pct(bind[1])}).`;
+  } else {
+    $("composite-lead").textContent = `보조 지표를 계산하지 못했습니다. ${C.reason || ""}`;
+  }
+  $("composite-how").textContent = `${C.statement} 위 맨 위의 카운트다운은 이 지표가 아니라 기존 정의(한 달짜리 과제 시간 지평)를 따릅니다.`;
+  $("composite-table").innerHTML = `<thead><tr><th>항목</th><th>기준</th><th>현재 최고</th><th>넘는 시점</th></tr></thead><tbody>` +
+    C.components.map((c) => {
+      const best = c.best ? `${fmtVal(c.best.value, c.unit)}<small>${esc(c.best.model)}</small>` : "자료 없음";
+      const when = c.status === "insufficient_data" ? "데이터 부족" : whenText(c);
+      const band = c.status === "projected" && c.summary.p10_date ? `<small>80% 구간 ${esc(korMonth(c.summary.p10_date))}~${esc(c.summary.p90_date ? korMonth(c.summary.p90_date) : "2100년 이후")}</small>` : "";
+      return `<tr><td>${esc(c.label)}<small>${esc(c.rationale)}</small></td><td class="num">${esc(fmtVal(c.threshold, c.unit))}</td><td class="num">${best}</td><td class="num">${esc(when)}${band}</td></tr>`;
+    }).join("") + "</tbody>";
+  $("composite-missing").innerHTML = C.unmeasured.length
+    ? `<strong>빠진 항목:</strong> ` + C.unmeasured.map((u) => `${esc(u.label)}. ${esc(u.reason)}`).join(" ") + " 그래서 위 날짜는 ‘AGI가 오는 날’이 아니라 ‘이보다 이르기는 어려운 날(하한)’로 읽어야 합니다."
+    : "";
+  $("composite-caveats").innerHTML = C.caveats.concat(C.components.filter((c) => c.caveat).map((c) => `${c.label}: ${c.caveat}`)).map((x) => `<li>${esc(x)}</li>`).join("");
+  $("composite-section").hidden = false;
+}
+
+function renderBoard(B) {
+  if (!B || B.status !== "ok") return;
+  const cols = B.benchmarks;
+  $("board-lead").innerHTML = `Epoch AI의 종합 능력 지수(ECI) 순서입니다. 각 칸은 같은 모델의 여러 설정 가운데 가장 높은 점수입니다. 시간 지평은 METR가 측정한 모델만 있습니다. 자료: <a href="${esc(B.source.record_url)}" rel="noopener noreferrer">Epoch AI Benchmarking Hub</a>, ${esc(B.source.retrieved_at.slice(0, 10))}에 받은 원본.`;
+  const cell = (s) => s ? `${(s.value * 100).toFixed(1)}%` : "–";
+  $("board").innerHTML = `<thead><tr><th>#</th><th>모델</th><th>ECI</th>${cols.map((c) => `<th>${esc(c.name)}</th>`).join("")}<th>METR 시간 지평</th></tr></thead><tbody>` +
+    B.models.map((m) => `<tr><td class="num">${m.rank}</td><td>${esc(m.model)}<small>${esc(m.organization)} · ${esc(m.released)}</small></td><td class="num">${m.eci.toFixed(1)}</td>${cols.map((c) => `<td class="num">${cell(m.scores[c.key])}</td>`).join("")}<td class="num">${m.metr_horizon_minutes ? esc(fmtVal(m.metr_horizon_minutes, "minutes")) : "–"}</td></tr>`).join("") + "</tbody>";
+  $("board-note").textContent = `${B.note} 측정 주체: ${cols.map((c) => `${c.name} ${c.measured_by}`).join(", ")}.`;
+  $("board-section").hidden = false;
+}
+
 function describeThreshold(id, thr) {
   if (id === "time_horizon") {
     const hours = Number(thr) / 60;
@@ -162,6 +205,8 @@ loadForecast().then((f) => {
   const gen = new Date(f.generated_at);
   $("stamp").textContent = `${gen.getUTCFullYear()}년 ${gen.getUTCMonth() + 1}월 ${gen.getUTCDate()}일 계산`;
   $("definition").textContent = f.definition_statement;
+  renderComposite(f.composite);
+  renderBoard(f.leaderboard);
   $("caveats").innerHTML = f.caveats.map((c) => `<li>${esc(c)}</li>`).join("");
   $("sources").innerHTML = f.sources.length
     ? f.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.url.replace(/^https:\/\//, ""))}</a><br><span class="muted">${esc(s.retrieved_at.slice(0, 10))}에 받은 원본, 스냅샷 해시 ${esc(s.sha256.slice(0, 12))}</span></li>`).join("")

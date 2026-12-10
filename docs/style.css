@@ -57,6 +57,13 @@
   thead th { white-space: nowrap; font-weight: 400; color: var(--pencil); border-bottom: 1px solid var(--ink); }
   tbody tr + tr td { border-top: 1px solid var(--grid); }
   td.num { white-space: nowrap; }
+  .table-wrap { overflow-x: auto; max-width: 100%; margin-bottom: 12px; }
+  .table-wrap table { max-width: none; }
+  #board { min-width: 46em; font-size: 14px; }
+  #board td:nth-child(2) { min-width: 9em; }
+  #board td.num, #board th { text-align: right; }
+  #board td:nth-child(2), #board th:nth-child(2) { text-align: left; }
+  td small { display: block; color: var(--pencil); font-size: 13px; }
 
   ul.models { list-style: none; padding: 0; margin: 0; max-width: 38em; }
   ul.models li { padding: 10px 0; }

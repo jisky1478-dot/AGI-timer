@@ -7,7 +7,8 @@
     "벤치마크·과제 기반 지표는 일반지능 그 자체가 아니다(대리지표 문제, Goodhart의 법칙).",
     "카운트다운 목표 시점은 확률분포의 중앙값이며 예언이 아니다.",
     "공개된 모델만 반영되며 비공개 내부 모델의 성능은 측정할 수 없다.",
-    "외부 예측(예측 플랫폼, 전문가 설문)은 이 모델에 섞지 않는다."
+    "외부 예측(예측 플랫폼, 전문가 설문)은 이 모델에 섞지 않는다.",
+    "METR는 2026-11-20 보고서에서 TH1.1 과제 모음이 포화되었다고 밝혔고(시간 지평 페이지: '16시간 넘는 측정값은 신뢰하기 어렵다'), 2026-04-07 이후 공개된 모델은 이 자료에 없다. 167시간 기준은 이 과제 모음의 신뢰 범위 밖이므로, 이 정의의 날짜는 2026년 4월까지의 추세를 연장한 값이다. 같은 기관의 TH1.1+TH2 결합 자료로 계산한 값은 아래 '논문 기준으로 보면' 지표에 있다."
   ],
   "models": [
     {
@@ -18,7 +19,11 @@
       "transform": "log",
       "threshold": 10020,
       "threshold_rationale": "167시간 x 60분. '1개월 근무시간' 기준의 제안값이며 근거 문헌으로 재검토하고 민감도 분석으로 보완한다.",
-      "sensitivity_thresholds": [2505, 10020, 40080]
+      "sensitivity_thresholds": [
+        2505,
+        10020,
+        40080
+      ]
     },
     {
       "id": "benchmark_saturation",
@@ -29,7 +34,11 @@
       "transform": "logit",
       "threshold": 0.9,
       "threshold_rationale": "선정한 벤치마크의 공개된 인간 전문가 기준선으로 교체한다.",
-      "sensitivity_thresholds": [0.8, 0.9, 0.95]
+      "sensitivity_thresholds": [
+        0.8,
+        0.9,
+        0.95
+      ]
     },
     {
       "id": "training_compute",
@@ -38,9 +47,13 @@
       "metric": "training_compute_flop",
       "benchmark": "",
       "transform": "log",
-      "threshold": 1e30,
+      "threshold": 1e+30,
       "threshold_rationale": "비활성 상태의 예시값이며 근거가 아니다. 활성화 전 반드시 문헌 근거로 교체하고 레드팀 서명을 받는다.",
-      "sensitivity_thresholds": [1e29, 1e30, 1e31]
+      "sensitivity_thresholds": [
+        1e+29,
+        1e+30,
+        1e+31
+      ]
     }
   ]
 }

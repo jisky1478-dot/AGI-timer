@@ -248,3 +248,73 @@ def test_zero_rows_from_verified_source_is_reported_as_error(tmp_path, monkeypat
     cfg.write_text(json.dumps({"sources": [src]}), encoding="utf-8")
     obs, report = collect.run_all(cfg, raw)
     assert obs == [] and report[0]["status"] == "error" and "0행" in report[0]["error"]
+
+
+def test_json_records_with_list_index_and_filter(tmp_path):
+    raw = tmp_path / "fig.json"
+    raw.write_text(json.dumps({"panels": [{"tables": [{"rows": [
+        {"series": "A", "model": "x", "released": "2025-01-01", "h": 10},
+        {"series": "B", "model": "y", "released": "2025-02-01", "h": 20},
+        {"series": "A", "model": "z", "released": "2025-03-01", "h": None}]}]}]}), encoding="utf-8")
+    meta = collect.snapshot(raw.as_uri(), tmp_path / "raw")
+    source = {"metric": "time_horizon_minutes_th2", "unit": "minutes", "record_url": URL,
+              "format": "json_records", "records_path": "panels.0.tables.0.rows", "where": {"series": "A"},
+              "columns": {"model": "model", "released": "released", "value": "h"}}
+    obs, skipped = collect.to_observations(meta, source)
+    assert [(o.model, o.value) for o in obs] == [("x", 10.0)] and skipped == 1
+
+
+def _comp_cfg(threshold_b=0.9):
+    return {"definition_id": "t", "statement": "s", "aggregation": "max", "caveats": [],
+            "unmeasured": [{"id": "ms", "label": "m", "reason": "r"}],
+            "components": [
+                {"id": "a", "label": "a", "metric": "time_horizon_minutes", "benchmark": "", "transform": "log",
+                 "threshold": 2 ** 20, "unit": "minutes", "rationale": ""},
+                {"id": "b", "label": "b", "metric": "benchmark_score", "benchmark": "B", "transform": "logit",
+                 "threshold": threshold_b, "unit": "fraction", "rationale": ""}]}
+
+
+def test_composite_takes_latest_component_and_is_lower_bound():
+    from agi_clock import composite
+    b = _win_obs([(date(2020, 1, 1), 0.2), (date(2021, 1, 1), 0.4), (date(2022, 1, 1), 0.6), (date(2022, 6, 1), 0.95)],
+                 bench="B")
+    out = composite.run(synthetic(n=12) + b, _comp_cfg(), n_boot=500)
+    a_res, b_res = out["components"]
+    assert b_res["status"] == "reached" and b_res["first_reached"]["released"] == "2022-06-01"
+    assert a_res["status"] == "projected"
+    assert out["status"] == "ok" and out["lower_bound"] is True
+    assert out["summary"]["p50"] >= a_res["summary"]["p50"] - 1e-9  # 최댓값이므로 어느 요소보다 이르지 않다
+    assert out["binding_share"]["a"] == 1.0
+
+
+def test_composite_refuses_when_a_component_has_no_data():
+    from agi_clock import composite
+    out = composite.run(synthetic(n=12), _comp_cfg())
+    assert out["status"] == "insufficient_data" and "summary" not in out
+
+
+def test_leaderboard_maps_versions_to_groups(tmp_path):
+    import zipfile
+    from agi_clock import leaderboard
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    zpath = raw / "20261210_abc.raw"
+    with zipfile.ZipFile(zpath, "w") as z:
+        z.writestr("epoch_capabilities_index/eci_scores.csv",
+                   "Model,eci,eci_ci_low,eci_ci_high,date,Organization\nAlpha,150,148,152,2026-01-01,O\nBeta,160,158,162,2026-02-01,P\n")
+        z.writestr("model_metadata.csv", "model_version,model_group\nalpha_high,Alpha\nalpha_low,Alpha\nbeta_x,Beta\n")
+        for _k, member, col, _n, _w in leaderboard.BENCHMARKS:
+            z.writestr(member, f"Model version,{col},Release date\nalpha_high,0.5,2026-01-01\nalpha_low,0.7,2026-01-01\nunknown,0.99,2026-01-01\n")
+    (raw / "20261210_abc.json").write_text(json.dumps({"url": leaderboard.ZIP_URL, "retrieved_at": "2026-12-10T00:00:00+00:00",
+                                                       "sha256": SHA}), encoding="utf-8")
+    th2 = [schema.Observation("time_horizon_minutes_th2", "alpha", date(2026, 1, 1), 99.0, "minutes", "X", URL, NOW, SHA)]
+    out = leaderboard.build(raw, th2_observations=th2)
+    assert [m["model"] for m in out["models"]] == ["Beta", "Alpha"]
+    alpha = out["models"][1]
+    assert alpha["scores"]["arc_agi_2"] == {"value": 0.7, "model_version": "alpha_low"}
+    assert out["models"][0]["scores"] == {} and alpha["metr_horizon_minutes"] == 99.0
+
+
+def test_leaderboard_without_snapshot_refuses(tmp_path):
+    from agi_clock import leaderboard
+    assert leaderboard.build(tmp_path)["status"] == "insufficient_data"

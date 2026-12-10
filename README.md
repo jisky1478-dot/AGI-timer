@@ -23,15 +23,15 @@
 
 | 데이터 | 출처 | 라이선스 |
 |---|---|---|
-| 시간 지평 (Time Horizons) | METR, https://metr.org/ | CC BY 4.0 |
-| 주요 AI 모델 학습 연산량, GDPval 승률 | Epoch AI, https://epoch.ai/ | CC BY 4.0 |
+| 시간 지평 (Time Horizons, TH1.1 / TH1.1+TH2) | METR, https://metr.org/ | CC BY 4.0 |
+| 학습 연산량, GDPval, ARC-AGI-2, SimpleQA Verified, Remote Labor Index, ECI | Epoch AI, https://epoch.ai/ | CC BY 4.0 |
 | 비용 모형 상수 | Patwardhan et al., "GDPval", arXiv:2510.04374 | 논문 인용 |
 | 임금 지수 (OEWS) | U.S. Bureau of Labor Statistics | 미국 연방 공공 데이터 |
 | 글꼴 IBM Plex Sans KR | IBM, `docs/fonts/ibm-plex-sans-kr/` | SIL OFL 1.1 |
 
 `data/observations.csv`와 git 기록에 남아 있는 원본 스냅샷은 위 데이터에서 파생된 것이며, 재사용할 때도 원 출처의 라이선스와 출처 표기 의무를 따라야 합니다. 출처 표기 문구는 사이트 하단과 `config/sources.json`의 `attribution` 항목에 있습니다.
 
-코드 라이선스: 아직 정하지 않았습니다. 라이선스 파일이 없으면 저작권법상 코드를 복제·수정·배포할 권리는 저작자에게만 있습니다.
+코드 라이선스: [MIT](LICENSE). 코드(`agi_clock/`, `docs/`의 HTML·CSS·JS, `widget/`, `tests/`)에만 적용됩니다. 위 표의 데이터와 그 파생물(`data/`, `docs/forecast.json`, `docs/forecast.js`)은 MIT가 아니라 각 원 출처의 라이선스를 따르고, 글꼴(`docs/fonts/`)은 SIL Open Font License를 따릅니다.
 
 ## 실행
 
