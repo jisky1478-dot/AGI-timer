@@ -21,6 +21,8 @@ jobs:
           - os: macos-latest
             artifact: AGI-Clock-macos
     runs-on: ${{ matrix.os }}
+    env:
+      PYTHONIOENCODING: utf-8   # Windows 콘솔 기본 인코딩(cp1252)은 한국어를 출력하지 못한다
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
