@@ -46,13 +46,20 @@ def _dig(record, dotted: str):
 
 
 def iter_rows(text: str, source: dict):
-    """원본을 (model, released, value) 문자열 행으로 바꾼다. 형식: csv(기본) 또는 yaml_records.
+    """원본을 (model, released, value) 문자열 행으로 바꾼다. 형식: csv(기본), csv_in_zip, yaml_records.
 
     yaml_records: source["records_path"] 아래의 {키: 레코드} 사전. columns.model이 "<key>"이면
     사전 키를 모델명으로 쓰고, 나머지 컬럼은 레코드 안의 점 경로로 읽는다.
     """
     cols = source["columns"]
     fmt = source.get("format", "csv")
+    if fmt == "csv_in_zip":
+        # Epoch AI 벤치마크 묶음처럼 압축 파일 안의 CSV 하나를 읽는다. 원본 해시는 zip 전체 기준이다.
+        import zipfile
+
+        with zipfile.ZipFile(io.BytesIO(text.encode("latin-1"))) as z:
+            text = z.read(source["zip_member"]).decode("utf-8-sig")
+        fmt = "csv"
     if fmt == "csv":
         for row in csv.DictReader(io.StringIO(text)):
             yield tuple((row.get(cols[k]) or "").strip() for k in ("model", "released", "value"))
@@ -72,7 +79,9 @@ def iter_rows(text: str, source: dict):
 
 
 def to_observations(meta: dict, source: dict) -> tuple[list[Observation], int]:
-    text = Path(meta["path"]).read_bytes().decode("utf-8-sig")
+    data = Path(meta["path"]).read_bytes()
+    # zip은 바이트를 그대로 넘긴다(latin-1은 모든 바이트를 손실 없이 왕복한다)
+    text = data.decode("latin-1") if source.get("format") == "csv_in_zip" else data.decode("utf-8-sig")
     retrieved = datetime.fromisoformat(meta["retrieved_at"])
     scale = float(source.get("scale", 1.0))
     observations: list[Observation] = []

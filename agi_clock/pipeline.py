@@ -9,7 +9,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from agi_clock import collect, ensemble, schema, trend
+from agi_clock import collect, ensemble, labor, schema, trend
 
 
 def with_dates(summary: dict) -> dict:
@@ -63,9 +63,17 @@ def attributions(sources_path: Path) -> list[dict]:
     if not sources_path.exists():
         return []
     cfg = json.loads(sources_path.read_text(encoding="utf-8"))
-    return [{"publisher": s["publisher"], "title": s.get("attribution", ""), "url": s["record_url"],
-             "license": s.get("license_name", ""), "license_url": s.get("license_url", "")}
-            for s in cfg["sources"] if collect.is_verified(s)]
+    out, seen = [], set()
+    for s in cfg["sources"]:
+        if not collect.is_verified(s):
+            continue
+        item = {"publisher": s["publisher"], "title": s.get("attribution", ""), "url": s["record_url"],
+                "license": s.get("license_name", ""), "license_url": s.get("license_url", "")}
+        key = (item["publisher"], item["title"])
+        if key not in seen:  # 같은 데이터셋을 여러 컬럼으로 읽어도 표기는 한 번
+            seen.add(key)
+            out.append(item)
+    return out
 
 
 def build_forecast(observations, definition: dict, previous: dict | None, now: datetime) -> dict:
@@ -127,6 +135,10 @@ def main(argv: list[str] | None = None) -> dict:
     forecast = build_forecast(observations, definition, previous, now)
     forecast["collection_report"] = report
     forecast["attributions"] = attributions(root / "config" / "sources.json")
+    labor_cfg = root / "config" / "labor.json"
+    if labor_cfg.exists():  # AGI 앙상블과 섞지 않는 별도 지표
+        forecast["labor"] = labor.run(observations, json.loads(labor_cfg.read_text(encoding="utf-8")),
+                                      now.date(), horizon=float(definition.get("horizon_year", 2100)))
 
     text = json.dumps(forecast, ensure_ascii=False, indent=2)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -135,7 +147,8 @@ def main(argv: list[str] | None = None) -> dict:
     (out.parent / "forecast.js").write_text(f"window.FORECAST = {text};\n", encoding="utf-8")
     history = root / "data" / "history"
     history.mkdir(parents=True, exist_ok=True)
-    (history / f"forecast_{now:%Y%m%d}.json").write_text(text, encoding="utf-8")
+    # 시각까지 넣어 같은 날 여러 번 실행해도 이전 기록을 덮어쓰지 않는다
+    (history / f"forecast_{now:%Y%m%dT%H%M%SZ}.json").write_text(text, encoding="utf-8")
 
     e = forecast["ensemble"]
     print(f"status={forecast['status']} p50={e['p50_date'] if e else None} n_obs={len(observations)}")

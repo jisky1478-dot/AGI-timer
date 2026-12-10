@@ -1,0 +1,38 @@
+{
+  "definition_id": "labor-cost-v1",
+  "statement": "비용 교차는 GDPval 논문(arXiv 2510.04374)의 비용 모델로 계산한다. 전문가가 과제를 혼자 하는 비용 H_C와, 전문가가 AI 결과물을 한 번 검토하고 부족하면 직접 하는 방식의 기대 비용 M_C + R_C + (1 − w)·H_C를 비교한다. w는 AI 결과물이 전문가 결과물보다 낫다고 판정되는 비율(승률)이다. 두 비용이 같아지는 손익분기 승률 w* = (M_C + R_C) / H_C를 넘으면 'AI 보조가 더 싸진 시점'으로 본다. 'AI 단독 대체' 시점은 승률이 50%에 닿는 시점으로 본다. 이때 AI 실행 비용은 전문가 비용의 수백분의 일이라 비용이 아니라 품질이 조건이 된다.",
+  "win_rate_benchmark": "GDPval win rate",
+  "win_tie_benchmark": "GDPval win+tie rate",
+  "replacement_threshold": 0.5,
+  "constants": {
+    "H_C": 361,
+    "R_C": 86,
+    "H_T_minutes": 404,
+    "R_T_minutes": 109,
+    "naive_cost_ratio": 474,
+    "naive_cost_ratio_model": "gpt-5",
+    "source_url": "https://arxiv.org/abs/2510.04374",
+    "source_note": "GDPval 논문 부록 A.2.1과 표 2. 220개 gold subset 과제 평균. H_C = 전문가 자기보고 소요 시간 × BLS 직업별 중위 시급(May 2024). R_C = 전문가 검토 시간(측정) × 같은 시급. M_C = H_C / naive_cost_ratio (표 2의 gpt-5 Naive 비용 비율 474x에서 역산, 약 $0.76). 논문은 OpenAI가 작성했으므로 자기보고로 취급한다.",
+    "verified_on": "2026-12-10"
+  },
+  "wage_index": {
+    "base_label": "BLS OEWS May 2024, 전체 직업 중위 시급",
+    "base_hourly_median": 23.80,
+    "latest_label": "BLS OEWS May 2025, 전체 직업 중위 시급",
+    "latest_hourly_median": 24.51,
+    "source_urls": ["https://www.bls.gov/oes/special-requests/oesm24nat.zip", "https://www.bls.gov/oes/special-requests/oesm25nat.zip"],
+    "sha256": {
+      "oesm24nat.zip": "5fa368aa034ca784f0a4f67f0f1bac67072c5a07992ac3e3de92db10a2821043",
+      "oesm25nat.zip": "b5855a37f3e03e779f6fbf173d3bbc94aeeff33426aef32fa95ce6d025bab1af"
+    },
+    "note": "GDPval 44개 직업의 임금 변화를 전체 직업 중위 시급 변화로 근사한 것이다(추론). 민감도 분석에만 쓴다.",
+    "verified_on": "2026-12-10"
+  },
+  "caveats": [
+    "비용 상수(H_C, R_C, M_C)는 2025년 논문 한 편의 220개 과제 평균이며, 그 논문은 AI 기업(OpenAI)이 직접 작성했다.",
+    "승률 시계열은 Epoch AI가 공개 GDPval 리더보드에서 옮긴 값이고, 논문 표 2의 승률과 측정 조건이 다르다. 손익분기 승률은 논문 조건에서 계산한 값이다.",
+    "GDPval 과제는 지시가 명확한 한 번짜리 디지털 과제다. 맥락을 스스로 찾거나 여러 번 주고받는 실제 업무는 포함되지 않는다.",
+    "치명적 실수의 비용, 사람 결과물의 검토 비용, 사람 결과물도 틀릴 가능성은 계산에 들어가지 않는다(논문이 밝힌 한계).",
+    "임금은 미국 기준이다. 다른 나라 노동시장에서는 손익분기점이 다르다."
+  ]
+}

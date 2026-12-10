@@ -163,3 +163,50 @@ def test_attributions_list_only_verified_sources(tmp_path):
     p.write_text(json.dumps(cfg), encoding="utf-8")
     out = pipeline.attributions(p)
     assert [a["publisher"] for a in out] == ["Pub A"] and out[0]["license"] == "CC BY 4.0"
+
+
+def test_labor_cost_model_reproduces_gdpval_table2():
+    from agi_clock import labor
+    # GDPval 논문 표 2 'Try 1x' 비용 비율: gpt-4o 0.90x, o4-mini 1.06x, o3 1.13x, gpt-5 1.18x
+    for w, naive, expected in [(0.125, 5172, 0.90), (0.291, 1265, 1.06), (0.352, 480, 1.13), (0.390, 474, 1.18)]:
+        assert abs(labor.cost_ratio(w, 361, 86, 361 / naive) - expected) < 0.015
+    assert abs(labor.breakeven_win_rate(361, 86, 361 / 474) - 0.2403) < 1e-3
+
+
+def _win_obs(points, bench="GDPval win rate"):
+    return [schema.Observation("benchmark_score", f"m{i}", d, v, "win_rate", bench, URL, NOW, SHA)
+            for i, (d, v) in enumerate(points)]
+
+
+def test_labor_run_marks_reached_and_unobserved(tmp_path):
+    from agi_clock import labor
+    cfg = json.loads((ROOT / "config" / "labor.json").read_text(encoding="utf-8"))
+    pts = [(date(2024, 11, 20), 0.10), (date(2025, 4, 16), 0.31), (date(2025, 8, 5), 0.44),
+           (date(2025, 11, 24), 0.455), (date(2025, 12, 11), 0.497)]
+    out = labor.run(_win_obs(pts), cfg, date(2026, 12, 10))
+    assert out["assist_crossing"]["status"] == "reached"
+    assert out["assist_crossing"]["p50_date"] == "2025-04-16"
+    assert out["replacement_crossing"]["status"] == "projected"
+    assert out["replacement_past_but_unobserved"] is True
+    assert out["data_age_days"] == 364
+
+
+def test_labor_run_without_data_refuses_to_guess():
+    from agi_clock import labor
+    cfg = json.loads((ROOT / "config" / "labor.json").read_text(encoding="utf-8"))
+    out = labor.run([], cfg, date(2026, 12, 10))
+    assert out["status"] == "insufficient_data" and "assist_crossing" not in out
+
+
+def test_csv_in_zip_source(tmp_path):
+    import zipfile
+    zpath = tmp_path / "bench.zip"
+    with zipfile.ZipFile(zpath, "w") as z:
+        z.writestr("README.md", "x")
+        z.writestr("gdpval_external.csv", "Model version,Release date,Win Rate (%)\na,2025-01-01,0.3\nb,2025-02-01,\n")
+    meta = collect.snapshot(zpath.as_uri(), tmp_path / "raw")
+    source = {"metric": "benchmark_score", "unit": "win_rate", "benchmark": "GDPval win rate",
+              "record_url": URL, "format": "csv_in_zip", "zip_member": "gdpval_external.csv",
+              "columns": {"model": "Model version", "released": "Release date", "value": "Win Rate (%)"}}
+    obs, skipped = collect.to_observations(meta, source)
+    assert [(o.model, o.value) for o in obs] == [("a", 0.3)] and skipped == 1

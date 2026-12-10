@@ -56,6 +56,7 @@
   .sheet svg { display: block; width: 100%; height: auto; overflow: visible; }
   figcaption { font-size: 14px; color: var(--pencil); margin-top: 10px; max-width: 40em; }
 
+  h3 { font-size: 16px; font-weight: 600; margin: 32px 0 8px; }
   h2 { font-size: 19px; font-weight: 600; margin: 64px 0 12px; letter-spacing: -0.01em; }
   p { margin: 0 0 12px; max-width: 38em; word-break: keep-all; }
   .trust { font-size: 18px; }
@@ -63,7 +64,7 @@
 
   table { border-collapse: collapse; font-size: 15px; width: 100%; max-width: 38em; }
   th, td { text-align: left; padding: 9px 16px 9px 0; vertical-align: top; }
-  thead th { font-weight: 400; color: var(--pencil); border-bottom: 1px solid var(--ink); }
+  thead th { white-space: nowrap; font-weight: 400; color: var(--pencil); border-bottom: 1px solid var(--ink); }
   tbody tr + tr td { border-top: 1px solid var(--grid); }
   td.num { white-space: nowrap; }
 
@@ -111,6 +112,21 @@
   <section id="trust-section" hidden>
     <h2>이 숫자를 얼마나 믿을 수 있나</h2>
     <div id="trust"></div>
+  </section>
+
+  <section id="labor-section" hidden>
+    <h2>AI가 사람보다 싸지는 시점</h2>
+    <p class="trust" id="labor-lead"></p>
+    <p id="labor-replace"></p>
+    <figure>
+      <div class="sheet"><svg id="labor-chart" role="img"></svg></div>
+      <figcaption id="labor-caption"></figcaption>
+    </figure>
+    <h3>계산 방법</h3>
+    <p id="labor-method"></p>
+    <table id="labor-sens"></table>
+    <h3>이 지표의 한계</h3>
+    <ol class="caveats" id="labor-caveats"></ol>
   </section>
 
   <section id="sens-section" hidden>
@@ -218,6 +234,79 @@ function drawChart(e) {
   return true;
 }
 
+const usd = (n) => `$${Number(n).toLocaleString("en-US", {maximumFractionDigits: 2})}`;
+
+function drawLaborChart(L) {
+  const pts = L.frontier.map((p) => ({ y: Number(p.date.slice(0, 4)) + (Number(p.date.slice(5, 7)) - 0.5) / 12, w: p.value }));
+  const W = Math.max(340, Math.min(720, $("labor-chart").parentElement.clientWidth - 24)), H = 260, top = 18, bottom = 214;
+  const today = nowYear();
+  const x0 = Math.floor(pts[0].y * 2) / 2 - 0.25, x1 = Math.ceil(today * 2) / 2 + 0.25;
+  const X = (y) => 44 + (y - x0) / (x1 - x0) * (W - 56);
+  const Y = (w) => bottom - w / 0.7 * (bottom - top);
+  let s = "";
+  for (const v of [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]) {
+    s += `<text x="36" y="${Y(v) + 4}" font-size="12" text-anchor="end" fill="#5E6E74">${Math.round(v * 100)}%</text>`;
+  }
+  const lastY = pts[pts.length - 1].y;
+  // 측정이 없는 구간
+  s += `<rect x="${X(lastY)}" y="${top}" width="${X(today) - X(lastY)}" height="${bottom - top}" fill="#1C2A4A" opacity="0.06"/>`;
+  s += `<text x="${(X(lastY) + X(today)) / 2}" y="${Y(0.05)}" font-size="12" text-anchor="middle" fill="#5E6E74">새 측정값 없음 (${L.data_age_days}일)</text>`;
+  // 기준선 두 개
+  const ref = (w, label) => {
+    s += `<line x1="44" x2="${W - 12}" y1="${Y(w)}" y2="${Y(w)}" stroke="#1C2A4A" stroke-width="1" stroke-dasharray="4 4"/>`;
+    s += `<text x="${W - 12}" y="${Y(w) - 6}" font-size="12" text-anchor="end" fill="#1C2A4A">${label}</text>`;
+  };
+  ref(L.breakeven_win_rate, `AI 보조가 싸지는 승률 ${Math.round(L.breakeven_win_rate * 100)}%`);
+  ref(L.replacement_threshold, `AI 단독 대체 기준 ${Math.round(L.replacement_threshold * 100)}%`);
+  // 오늘
+  s += `<rect x="${X(today) - 4}" y="${top}" width="8" height="${bottom - top}" fill="#B98428" opacity="0.32"/>`;
+  s += `<text x="${X(today)}" y="${bottom + 40}" font-size="12" text-anchor="middle" fill="#7A5716">오늘</text>`;
+  // 최고 기록 갱신점
+  s += `<polyline points="${pts.map((p) => `${X(p.y)},${Y(p.w)}`).join(" ")}" fill="none" stroke="#1C2A4A" stroke-width="1.6"/>`;
+  pts.forEach((p) => { s += `<circle cx="${X(p.y)}" cy="${Y(p.w)}" r="4" fill="#1C2A4A"/>`; });
+  const last = pts[pts.length - 1];
+  s += `<text x="${X(last.y) + 8}" y="${Y(last.w) + 16}" font-size="12" font-weight="600" fill="#1C2A4A">${(last.w * 100).toFixed(1)}%</text>`;
+  s += `<line x1="44" x2="${W - 12}" y1="${bottom}" y2="${bottom}" stroke="#1C2A4A" stroke-width="1.5"/>`;
+  for (let y = Math.ceil(x0); y <= x1; y++) {
+    s += `<line x1="${X(y)}" x2="${X(y)}" y1="${bottom}" y2="${bottom + 6}" stroke="#1C2A4A"/>`;
+    s += `<text x="${X(y)}" y="${bottom + 22}" font-size="13" text-anchor="middle" fill="#1C2A4A">${y}</text>`;
+  }
+  const svg = $("labor-chart");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("aria-label", `GDPval에서 AI가 전문가보다 낫다고 판정된 비율의 최고 기록 추이. 마지막 측정 ${korDate(L.last_observation_date)} ${(last.w * 100).toFixed(1)}%.`);
+  svg.innerHTML = s;
+}
+
+function renderLabor(L) {
+  if (!L || L.status !== "ok") return;
+  const k = L.constants, a = L.assist_crossing, r = L.replacement_crossing, tie = L.replacement_crossing_win_tie;
+  const latest = L.latest_frontier;
+  $("labor-lead").textContent = a.status === "reached"
+    ? `전문가가 AI 결과물을 검토해서 쓰는 방식은 ${korMonth(a.p50_date)}에 이미 전문가 혼자 하는 것보다 싸졌습니다. 가장 최근 측정 기준으로 약 ${L.latest_cost_ratio.toFixed(2)}배 저렴합니다.`
+    : `전문가가 AI 결과물을 검토해서 쓰는 방식이 전문가 혼자보다 싸지는 시점은 ${korDate(a.p50_date) || "2100년 이후"}로 추정됩니다.`;
+  let rep;
+  if (r.status === "reached") {
+    rep = `AI 결과물이 전문가 것보다 낫다고 판정되는 비율이 50%를 넘은 것은 ${korDate(r.p50_date)}입니다.`;
+  } else if (L.replacement_past_but_unobserved) {
+    rep = `AI를 검토 없이 단독으로 써도 될 만큼 품질이 올라오는 시점(전문가보다 낫다는 판정 50%)은 추세로 보면 ${korMonth(r.p50_date)} 무렵 이미 지났을 가능성이 큽니다. 하지만 마지막 측정값은 ${(latest.value * 100).toFixed(1)}%로 아직 50%에 못 미치고, ${korDate(L.last_observation_date)} 이후 ${L.data_age_days}일 동안 새 측정값이 없어 확인되지 않았습니다.`;
+  } else if (r.status === "projected") {
+    rep = `AI를 검토 없이 단독으로 써도 될 만큼 품질이 올라오는 시점(전문가보다 낫다는 판정 50%)은 ${korDate(r.p50_date)}로 추정됩니다. 80% 구간은 ${korDate(r.p10_date)}부터 ${korDate(r.p90_date) || "2100년 이후"}까지입니다.`;
+  } else {
+    rep = "AI 단독 대체 시점은 데이터가 부족해 추정하지 않았습니다.";
+  }
+  if (tie && tie.status === "reached") rep += ` 비기는 판정까지 포함하면(전문가와 같거나 낫다) 50%는 ${korMonth(tie.p50_date)}에 넘었습니다.`;
+  $("labor-replace").textContent = rep;
+  $("labor-caption").textContent = `점은 최고 기록을 새로 세운 모델입니다. 실무 과제 하나를 전문가 결과물과 AI 결과물로 나란히 놓고, 누가 만든 것인지 모르는 전문가가 판정했습니다. 측정값 ${L.n_obs}개.`;
+  $("labor-method").innerHTML = `<a href="${esc(k.source_url)}" rel="noopener">GDPval 논문</a>(OpenAI, 2025)의 비용 모델을 그대로 썼습니다. 과제 하나를 전문가가 혼자 하면 평균 ${usd(k.H_C)}(약 ${Math.round(k.H_T_minutes / 6) / 10}시간), AI 결과물을 전문가가 검토하는 데 ${usd(k.R_C)}, AI 실행 비용은 약 ${usd(k.M_C)}입니다. AI를 한 번 써 보고 부족하면 전문가가 직접 한다고 하면, AI가 이기는 비율이 ${Math.round(L.breakeven_win_rate * 100)}%만 넘어도 전체 비용이 더 적게 듭니다. 비용을 가르는 것은 AI 사용료가 아니라 사람이 검토하는 시간입니다.`;
+  $("labor-sens").innerHTML = `<thead><tr><th>가정</th><th>손익분기 승률</th><th>AI 보조가 싸진 시점</th></tr></thead><tbody>` +
+    L.sensitivity.map((s) => `<tr><td>${esc(s.label)}</td><td class="num">${Math.round(s.breakeven_win_rate * 100)}%</td><td class="num">${esc(s.assist_status === "reached" ? korMonth(s.assist_date) : (korDate(s.assist_date) || "추정 안 됨"))}</td></tr>`).join("") + "</tbody>";
+  $("labor-caveats").innerHTML = L.caveats.map((c) => `<li>${esc(c)}</li>`).join("");
+  $("labor-section").hidden = false;
+  drawLaborChart(L);
+  let t2;
+  window.addEventListener("resize", () => { clearTimeout(t2); t2 = setTimeout(() => drawLaborChart(L), 150); });
+}
+
 function describeThreshold(id, thr) {
   if (id === "time_horizon") {
     const hours = Number(thr) / 60;
@@ -274,6 +363,7 @@ loadForecast().then((f) => {
     $("trust-section").hidden = false;
   }
 
+  renderLabor(f.labor);
   const e = f.ensemble;
   if (f.status !== "ok" || !e) {
     $("statement").textContent = "검증된 데이터가 아직 부족해서 날짜를 계산하지 않았습니다.";

@@ -51,6 +51,58 @@
       "license_name": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Data on AI models"
+    },
+    {
+      "id": "epoch_gdpval_win",
+      "enabled": true,
+      "publisher": "Epoch AI",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "record_url": "https://epoch.ai/benchmarks/gdpval",
+      "metric": "benchmark_score",
+      "unit": "win_rate",
+      "scale": 1.0,
+      "format": "csv_in_zip",
+      "zip_member": "gdpval_external.csv",
+      "license_checked": true,
+      "verified_by": "data-collector (Claude Code session)",
+      "verified_on": "2026-12-10",
+      "license": "Creative Commons Attribution 4.0 (zip 안 README: 'free to use, distribute, and reproduce provided the source and authors are credited')",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Capabilities & benchmarking (GDPval)",
+      "benchmark": "GDPval win rate",
+      "columns": {
+        "model": "Model version",
+        "released": "Release date",
+        "value": "Win Rate (%)"
+      },
+      "verification_notes": "Epoch GDPval 페이지: 'We source GDPVal results from the public GDPVal leaderboard.' 즉 Epoch가 직접 측정한 값이 아니라 공개 리더보드(OpenAI 운영) 값을 옮긴 것이다 → 자기보고(Tier 1-S)로 취급. 컬럼 이름에 '(%)'가 있지만 값은 0~1 비율이다(예: GPT-5.2 0.497). 2026-12-10 기준 11행, 마지막 공개일 2025-12-11 → 1년 가까이 새 측정값이 없다. GDPval 논문(arXiv 2510.04374) 표 2의 승률(예: gpt-5 39.0%)과 리더보드 값(gpt-5 medium 34.8%)은 측정 조건이 달라 일치하지 않는다."
+    },
+    {
+      "id": "epoch_gdpval_win_tie",
+      "enabled": true,
+      "publisher": "Epoch AI",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "record_url": "https://epoch.ai/benchmarks/gdpval",
+      "metric": "benchmark_score",
+      "unit": "win_rate",
+      "scale": 1.0,
+      "format": "csv_in_zip",
+      "zip_member": "gdpval_external.csv",
+      "license_checked": true,
+      "verified_by": "data-collector (Claude Code session)",
+      "verified_on": "2026-12-10",
+      "license": "Creative Commons Attribution 4.0 (zip 안 README: 'free to use, distribute, and reproduce provided the source and authors are credited')",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Capabilities & benchmarking (GDPval)",
+      "benchmark": "GDPval win+tie rate",
+      "columns": {
+        "model": "Model version",
+        "released": "Release date",
+        "value": "Win + tie rate (%)"
+      },
+      "verification_notes": "Epoch GDPval 페이지: 'We source GDPVal results from the public GDPVal leaderboard.' 즉 Epoch가 직접 측정한 값이 아니라 공개 리더보드(OpenAI 운영) 값을 옮긴 것이다 → 자기보고(Tier 1-S)로 취급. 컬럼 이름에 '(%)'가 있지만 값은 0~1 비율이다(예: GPT-5.2 0.497). 2026-12-10 기준 11행, 마지막 공개일 2025-12-11 → 1년 가까이 새 측정값이 없다. GDPval 논문(arXiv 2510.04374) 표 2의 승률(예: gpt-5 39.0%)과 리더보드 값(gpt-5 medium 34.8%)은 측정 조건이 달라 일치하지 않는다."
     }
   ]
 }
