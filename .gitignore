@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# 원본 스냅샷 바이트는 저장소에 올리지 않는다. 해시·메타데이터(.json)와 추출값(observations.csv)만 남긴다.
+data/raw/*.raw
