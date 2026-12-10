@@ -1,0 +1,44 @@
+name: build-widget
+
+# 데스크톱 위젯을 Windows(.exe)와 macOS(.app)로 묶는다. 결과는 실행 기록의 Artifacts에서 받는다.
+on:
+  push:
+    branches: [main]
+    paths: ["widget/**", ".github/workflows/widget.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: AGI-Clock-windows
+          - os: macos-latest
+            artifact: AGI-Clock-macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install pyinstaller certifi
+      - name: Check that the widget module loads
+        run: python -c "import importlib.util as u; s=u.spec_from_file_location('w','widget/agi_clock_widget.py'); m=u.module_from_spec(s); s.loader.exec_module(m); print(m.lines_for(None, None))"
+      - name: Build
+        run: pyinstaller --noconfirm --onefile --windowed --name AGI-Clock --collect-data certifi widget/agi_clock_widget.py
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/AGI-Clock.app dist/AGI-Clock-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            dist/AGI-Clock.exe
+            dist/AGI-Clock-macos.zip
+          if-no-files-found: error
