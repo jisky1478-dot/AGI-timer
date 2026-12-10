@@ -93,6 +93,12 @@ def test_ensemble_respects_weights():
     assert abs(np.mean(mixed == 2030.0) - 0.25) < 0.01
 
 
+def test_histogram_keeps_infinity_out_of_bins():
+    h = ensemble.histogram(np.array([2030.1, 2030.2, 2031.0, np.inf]), bin_width=0.5)
+    assert h["bin_start"] == 2030.0 and h["counts"] == [2, 0, 1]
+    assert h["n_beyond_horizon"] == 1 and sum(h["counts"]) + h["n_beyond_horizon"] == h["n_samples"]
+
+
 def test_snapshot_and_parse_skips_missing_rows(tmp_path):
     raw = tmp_path / "src.csv"
     raw.write_text("name,date,horizon\nA,2023-01-01,5\nB,2023-06-01,\nC,2024-01-01,40\n", encoding="utf-8")

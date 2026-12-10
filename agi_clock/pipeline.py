@@ -60,7 +60,11 @@ def run_models(observations, definition: dict, seed: int = 0):
 
 def build_forecast(observations, definition: dict, previous: dict | None, now: datetime) -> dict:
     results, samples, weights = run_models(observations, definition)
-    ens = with_dates(ensemble.summarize(ensemble.combine(samples, weights))) if samples else None
+    ens = None
+    if samples:
+        combined = ensemble.combine(samples, weights)
+        ens = with_dates(ensemble.summarize(combined))
+        ens["histogram"] = ensemble.histogram(combined)
     change = None
     prev_ens = (previous or {}).get("ensemble")
     if prev_ens and ens and prev_ens.get("p50") is not None and ens["p50"] is not None:

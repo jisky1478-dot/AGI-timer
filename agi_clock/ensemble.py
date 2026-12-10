@@ -23,6 +23,20 @@ def combine(samples: dict[str, np.ndarray], weights: dict[str, float],
     return np.concatenate(parts)
 
 
+def histogram(samples: np.ndarray, bin_width: float = 0.25) -> dict | None:
+    """화면용 분포. 기한 너머(inf) 표본은 막대에 넣지 않고 따로 센다."""
+    s = np.asarray(samples, dtype=float)
+    finite = s[np.isfinite(s)]
+    if len(finite) == 0:
+        return {"bin_start": None, "bin_width": bin_width, "counts": [],
+                "n_beyond_horizon": int(len(s)), "n_samples": int(len(s))}
+    start = float(np.floor(finite.min() / bin_width) * bin_width)
+    n_bins = int(np.floor((finite.max() - start) / bin_width)) + 1
+    counts = np.bincount(((finite - start) / bin_width).astype(int), minlength=n_bins)
+    return {"bin_start": round(start, 4), "bin_width": bin_width, "counts": counts.tolist(),
+            "n_beyond_horizon": int(len(s) - len(finite)), "n_samples": int(len(s))}
+
+
 def summarize(samples: np.ndarray) -> dict:
     s = np.sort(np.asarray(samples, dtype=float))
 

@@ -3,108 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGI 시기 예측 시계</title>
+<title>AGI 도달 시점 추정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0b0d12; --panel:#141821; --ink:#e8ebf2; --mute:#8a93a6; --accent:#7cf0c8; --band:#2b3a4f; --today:#f2c46d; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard", system-ui, sans-serif; line-height:1.55; }
-  main { max-width:960px; margin:0 auto; padding:48px 20px 80px; }
-  h1 { font-size:13px; letter-spacing:.2em; color:var(--mute); margin:0 0 24px; font-weight:500; }
-  .clock { font-variant-numeric:tabular-nums; font-size:clamp(36px, 8vw, 88px); font-weight:700; color:var(--accent); }
-  .clock.msg { font-size:clamp(22px, 3.6vw, 36px); line-height:1.3; }
-  .unit { font-size:.3em; color:var(--mute); margin:0 .6em 0 .15em; font-weight:400; }
-  .sub { color:var(--mute); margin-top:8px; }
-  .band { position:relative; height:40px; margin:36px 0 8px; background:var(--panel); border-radius:6px; }
-  .band .range { position:absolute; top:0; bottom:0; background:var(--band); border-radius:6px; }
-  .band .median { position:absolute; top:-6px; bottom:-6px; width:2px; background:var(--accent); }
-  .band .now { position:absolute; top:-6px; bottom:-6px; width:2px; background:var(--today); }
-  .axis { display:flex; justify-content:space-between; color:var(--mute); font-size:12px; }
-  .legend { color:var(--mute); font-size:12px; margin-top:6px; }
-  .legend b { display:inline-block; width:10px; height:10px; margin:0 4px 0 12px; vertical-align:middle; }
-  section { background:var(--panel); border-radius:10px; padding:20px 22px; margin-top:24px; }
-  h2 { font-size:16px; margin:0 0 12px; }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid #222936; vertical-align:top; }
-  th { color:var(--mute); font-weight:500; white-space:nowrap; }
-  ul { margin:0; padding-left:18px; }
-  a { color:var(--accent); word-break:break-all; }
+  :root {
+    --paper: #E9EEEC;
+    --ink: #1C2A4A;
+    --grid: #C3D2CE;
+    --grid-major: #A9BDB8;
+    --pencil: #5E6E74;
+    --ochre: #B98428;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0; color: var(--ink);
+    font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-weight: 400; font-size: 17px; line-height: 1.7;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+  .masthead { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+              font-size: 14px; color: var(--pencil); padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .masthead strong { color: var(--ink); font-weight: 600; }
+
+  .statement { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.32; font-weight: 300;
+               letter-spacing: -0.015em; margin: 48px 0 20px; max-width: 22em; word-break: keep-all; }
+  .countdown { font-size: 20px; margin: 0 0 28px; }
+  .countdown span { display: inline-block; min-width: 1.2em; text-align: right; font-weight: 600; }
+
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 24px; margin: 0; font-size: 15px; }
+  .facts dt { color: var(--pencil); }
+  .facts dd { margin: 0; }
+
+  figure { margin: 48px 0 0; }
+  .sheet {
+    position: relative; padding: 28px 12px 8px;
+    background-color: #F1F4F3;
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px;
+    background-position: -1px -1px;
+    border: 1px solid var(--grid-major);
+  }
+  .sheet svg { display: block; width: 100%; height: auto; overflow: visible; }
+  figcaption { font-size: 14px; color: var(--pencil); margin-top: 10px; max-width: 40em; }
+
+  h2 { font-size: 19px; font-weight: 600; margin: 64px 0 12px; letter-spacing: -0.01em; }
+  p { margin: 0 0 12px; max-width: 38em; word-break: keep-all; }
+  .trust { font-size: 18px; }
+  .trust strong { font-weight: 600; }
+
+  table { border-collapse: collapse; font-size: 15px; width: 100%; max-width: 38em; }
+  th, td { text-align: left; padding: 9px 16px 9px 0; vertical-align: top; }
+  thead th { font-weight: 400; color: var(--pencil); border-bottom: 1px solid var(--ink); }
+  tbody tr + tr td { border-top: 1px solid var(--grid); }
+  td.num { white-space: nowrap; }
+
+  ul.models { list-style: none; padding: 0; margin: 0; max-width: 38em; }
+  ul.models li { padding: 10px 0; }
+  ul.models li + li { border-top: 1px solid var(--grid); }
+  ul.models b { font-weight: 600; }
+  ul.models span { display: block; color: var(--pencil); font-size: 15px; word-break: keep-all; }
+  td { word-break: keep-all; }
+  ol.caveats { padding-left: 1.3em; margin: 0; max-width: 38em; }
+  ol.caveats li { margin-bottom: 6px; padding-left: 4px; }
+  ul.sources { list-style: none; padding: 0; margin: 0; }
+  ul.sources li { margin-bottom: 10px; }
+  .muted { color: var(--pencil); font-size: 14px; }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; word-break: break-all; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+  footer { margin-top: 72px; padding-top: 14px; border-top: 2px solid var(--ink); font-size: 14px; color: var(--pencil); }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    main { padding-top: 32px; }
+    .facts { grid-template-columns: 1fr; }
+    .facts dd { margin-bottom: 8px; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>AGI 시기 예측 시계 · 공개 데이터 기반 확률적 추정</h1>
-  <div id="clock" class="clock">불러오는 중</div>
-  <div id="summary" class="sub"></div>
-  <div class="band" id="band" aria-label="80% 예측 구간"></div>
-  <div class="axis" id="axis"></div>
-  <div class="legend"><b style="background:var(--band)"></b>80% 구간<b style="background:var(--accent)"></b>중앙값<b style="background:var(--today)"></b>오늘</div>
-  <section><h2>무엇을 세고 있는가 (정의)</h2><p id="definition"></p></section>
-  <section><h2>모델별 결과</h2><table id="models"></table></section>
-  <section><h2>한계와 주의</h2><ul id="caveats"></ul></section>
-  <section><h2>데이터 출처</h2><ul id="sources"></ul><p class="sub" id="updated"></p></section>
+  <header class="masthead">
+    <span><strong>AGI 도달 시점 추정</strong>, 공개 데이터로 매일 다시 계산합니다</span>
+    <span id="stamp"></span>
+  </header>
+
+  <p class="statement" id="statement">계산 결과를 불러오고 있습니다.</p>
+  <p class="countdown" id="countdown" aria-live="off"></p>
+  <dl class="facts" id="facts"></dl>
+
+  <figure id="figure" hidden>
+    <div class="sheet"><svg id="chart" role="img"></svg></div>
+    <figcaption id="caption"></figcaption>
+  </figure>
+
+  <section id="trust-section" hidden>
+    <h2>이 숫자를 얼마나 믿을 수 있나</h2>
+    <div id="trust"></div>
+  </section>
+
+  <section id="sens-section" hidden>
+    <h2>기준을 바꾸면 날짜도 바뀝니다</h2>
+    <p>AGI를 어떤 과제 길이로 정의하느냐에 따라 중앙값이 이만큼 움직입니다.</p>
+    <table id="sens"></table>
+  </section>
+
+  <section>
+    <h2>무엇을 세고 있나</h2>
+    <p id="definition"></p>
+  </section>
+
+  <section>
+    <h2>모델별 상태</h2>
+    <ul class="models" id="models"></ul>
+  </section>
+
+  <section>
+    <h2>이 추정이 기대고 있는 가정</h2>
+    <ol class="caveats" id="caveats"></ol>
+  </section>
+
+  <section>
+    <h2>데이터 출처</h2>
+    <ul class="sources" id="sources"></ul>
+  </section>
+
+  <footer id="footer"></footer>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const msg = (t) => { $("clock").classList.add("msg"); $("clock").textContent = t; };
 const yearToMs = (y) => { const yr = Math.floor(y); return Date.UTC(yr, 0, 1) + (y - yr) * 365.25 * 86400000; };
+const nowYear = () => { const d = new Date(); const s = Date.UTC(d.getUTCFullYear(), 0, 1); return d.getUTCFullYear() + (d - s) / (365.25 * 86400000); };
+const korDate = (iso) => { if (!iso) return null; const [y, m, d] = iso.split("-").map(Number); return `${y}년 ${m}월 ${d}일`; };
+const korMonth = (iso) => { const [y, m] = iso.split("-").map(Number); return `${y}년 ${m}월`; };
+const pct = (p) => `${Math.round(p * 100)}%`;
+const NAMES = { time_horizon: "과제 시간지평 추세", benchmark_saturation: "벤치마크 포화", training_compute: "학습 연산량" };
+const STATUS = { ok: "계산함", disabled: "꺼져 있음", insufficient_data: "데이터 부족" };
 
 function tick(target) {
   const ms = target - Date.now();
-  if (ms <= 0) { msg("중앙값 시점 경과 — 다음 갱신에서 재추정"); return; }
+  if (ms <= 0) { $("countdown").textContent = "중앙값 날짜가 지났습니다. 다음 계산에서 다시 추정합니다."; return; }
   const s = Math.floor(ms / 1000);
-  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
-  const p = (n) => String(n).padStart(2, "0");
-  $("clock").innerHTML = `${d.toLocaleString("ko-KR")}<span class="unit">일</span>${p(h)}<span class="unit">시</span>${p(m)}<span class="unit">분</span>${p(sec)}<span class="unit">초</span>`;
+  const parts = [[Math.floor(s / 86400), "일"], [Math.floor(s % 86400 / 3600), "시간"], [Math.floor(s % 3600 / 60), "분"], [s % 60, "초"]];
+  $("countdown").innerHTML = "그날까지 " + parts.map(([n, u]) => `<span>${n.toLocaleString("ko-KR")}</span>${u}`).join(" ");
 }
 
-function drawBand(e, horizon) {
-  const lo = 2025;
-  const hi = Math.min(horizon, Math.max(2060, Math.ceil(((e.p90 || e.p50 || 2060) + 5) / 5) * 5));
-  const pct = (y) => Math.min(100, Math.max(0, (y - lo) / (hi - lo) * 100));
-  const now = new Date();
-  const nowY = now.getUTCFullYear() + now.getUTCMonth() / 12;
-  let html = "";
-  if (e.p10 !== null) {
-    const right = e.p90 === null ? hi : e.p90;
-    html += `<div class="range" style="left:${pct(e.p10)}%;width:${pct(right) - pct(e.p10)}%"></div>`;
+function drawChart(e) {
+  const h = e.histogram;
+  if (!h || !h.counts.length) return false;
+  const W = Math.max(340, Math.min(720, $("chart").parentElement.clientWidth - 24)), H = 300, top = 46, bottom = 250;
+  const binEnd = h.bin_start + h.bin_width * h.counts.length;
+  const today = nowYear();
+  const x0 = Math.floor(Math.min(today, h.bin_start) * 2) / 2 - 0.25;
+  const x1 = Math.ceil(Math.max(binEnd, e.p90 ?? binEnd) * 2) / 2 + 0.25;
+  const X = (y) => 8 + (y - x0) / (x1 - x0) * (W - 16);
+  const max = Math.max(...h.counts);
+  const Y = (c) => bottom - c / max * (bottom - top - 24);
+  let svg = "";
+
+  // 오늘: 형광펜으로 칠한 띠
+  svg += `<rect x="${X(today) - 5}" y="${top - 10}" width="10" height="${bottom - top + 10}" fill="#B98428" opacity="0.32"/>`;
+  svg += `<text x="${X(today)}" y="${top - 16}" font-size="13" text-anchor="middle" fill="#7A5716">오늘</text>`;
+
+  // 표본 분포: 잉크 막대
+  h.counts.forEach((c, i) => {
+    if (!c) return;
+    const xa = X(h.bin_start + i * h.bin_width), xb = X(h.bin_start + (i + 1) * h.bin_width);
+    svg += `<rect x="${xa + 1.5}" y="${Y(c)}" width="${xb - xa - 3}" height="${bottom - Y(c)}" fill="#1C2A4A" opacity="0.82"/>`;
+  });
+
+  // 기준선과 연도 눈금
+  svg += `<line x1="0" x2="${W}" y1="${bottom}" y2="${bottom}" stroke="#1C2A4A" stroke-width="1.5"/>`;
+  for (let y = Math.ceil(x0); y <= x1; y++) {
+    svg += `<line x1="${X(y)}" x2="${X(y)}" y1="${bottom}" y2="${bottom + 7}" stroke="#1C2A4A"/>`;
+    svg += `<text x="${X(y)}" y="${bottom + 26}" font-size="14" text-anchor="middle" fill="#1C2A4A">${y}</text>`;
   }
-  if (e.p50 !== null) html += `<div class="median" style="left:${pct(e.p50)}%"></div>`;
-  html += `<div class="now" style="left:${pct(nowY)}%"></div>`;
-  $("band").innerHTML = html;
-  $("axis").innerHTML = [lo, Math.round((lo + hi) / 2), hi].map((y) => `<span>${y}</span>`).join("");
+
+  // 80% 구간: 괄호
+  if (e.p10 !== null) {
+    const a = X(e.p10), b = e.p90 !== null ? X(e.p90) : X(x1);
+    const by = top - 22;
+    svg += `<path d="M${a} ${by + 8} V${by} H${b} V${by + 8}" fill="none" stroke="#1C2A4A" stroke-width="1.3"/>`;
+    svg += `<text x="${(a + b) / 2}" y="${by - 7}" font-size="13" text-anchor="middle" fill="#1C2A4A">표본의 80%가 이 안에</text>`;
+  }
+  // 중앙값
+  if (e.p50 !== null) {
+    const m = X(e.p50);
+    svg += `<line x1="${m}" x2="${m}" y1="${top - 6}" y2="${bottom}" stroke="#1C2A4A" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    const right = m < W * 0.7;
+    svg += `<text x="${m + (right ? 8 : -8)}" y="${top + 12}" font-size="13" font-weight="600" text-anchor="${right ? "start" : "end"}" fill="#1C2A4A">중앙값 ${korMonth(e.p50_date)}</text>`;
+  }
+  const chart = $("chart");
+  chart.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  chart.setAttribute("aria-label", `도달 시점 표본 ${h.n_samples.toLocaleString("ko-KR")}개의 분포. 중앙값 ${korDate(e.p50_date) ?? "없음"}, 80% 구간 ${korDate(e.p10_date)}부터 ${korDate(e.p90_date) ?? "기한 이후"}까지.`);
+  chart.innerHTML = svg;
+  const beyond = h.n_beyond_horizon ? ` 2100년 안에 도달하지 않는 표본 ${h.n_beyond_horizon.toLocaleString("ko-KR")}개는 막대에 넣지 않았습니다.` : "";
+  $("caption").textContent = `막대 하나는 ${h.bin_width * 12}개월이고, 높이는 그 기간에 도달한다고 나온 표본 수입니다. 표본은 모두 ${h.n_samples.toLocaleString("ko-KR")}개입니다.${beyond}`;
+  return true;
+}
+
+function describeThreshold(id, thr) {
+  if (id === "time_horizon") {
+    const hours = Number(thr) / 60;
+    return `사람이 약 ${Math.round(hours).toLocaleString("ko-KR")}시간 걸리는 과제`;
+  }
+  return String(thr);
 }
 
 fetch("forecast.json", {cache: "no-store"}).then((r) => r.json()).then((f) => {
+  const gen = new Date(f.generated_at);
+  $("stamp").textContent = `${gen.getUTCFullYear()}년 ${gen.getUTCMonth() + 1}월 ${gen.getUTCDate()}일 계산`;
   $("definition").textContent = f.definition_statement;
   $("caveats").innerHTML = f.caveats.map((c) => `<li>${esc(c)}</li>`).join("");
   $("sources").innerHTML = f.sources.length
-    ? f.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a> · 스냅샷 ${esc(s.sha256.slice(0, 12))} · 수집 ${esc(s.retrieved_at.slice(0, 10))}</li>`).join("")
-    : "<li>검증된 데이터 소스가 아직 없습니다.</li>";
-  $("updated").textContent = `마지막 계산 ${f.generated_at} · 관측값 ${f.n_observations}개 · 정의 ${f.definition_id}`;
-  const rows = Object.entries(f.models).map(([id, m]) => {
-    const s = m.summary || {};
-    const range = s.p10_date ? `${s.p10_date} ~ ${s.p90_date || "기한 이후"}` : "—";
-    const note = m.reason || (m.n_obs !== undefined ? `관측 ${m.n_obs}개 · 배가시간 ${m.doubling_months ?? "—"}개월 · 백테스트 포함률 ${m.backtest_coverage_80 ?? "—"}` : "");
-    return `<tr><td>${esc(id)}</td><td>${esc(m.status)}</td><td>${esc(s.p50_date || "—")}</td><td>${esc(range)}</td><td>${esc(note)}</td></tr>`;
+    ? f.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url.replace(/^https:\/\//, ""))}</a><br><span class="muted">${esc(s.retrieved_at.slice(0, 10))}에 받은 원본, 스냅샷 해시 ${esc(s.sha256.slice(0, 12))}</span></li>`).join("")
+    : "<li>아직 검증을 마친 데이터 출처가 없습니다.</li>";
+  $("footer").textContent = `마지막 계산 ${f.generated_at.slice(0, 16).replace("T", " ")} UTC. 관측값 ${f.n_observations.toLocaleString("ko-KR")}개, 정의 버전 ${f.definition_id}. 지난 계산 기록은 저장소의 data/history 폴더에 모두 남아 있습니다.`;
+
+  const models = Object.entries(f.models);
+  $("models").innerHTML = models.map(([id, m]) => {
+    const note = m.status === "ok"
+      ? `중앙값 ${korDate(m.summary?.p50_date) || "2100년 이후"}. 관측 ${m.n_obs}개, 성능이 두 배가 되는 데 약 ${m.doubling_months ?? "?"}개월.`
+      : (m.reason || "");
+    return `<li><b>${esc(NAMES[id] || id)}</b>, ${esc(STATUS[m.status] || m.status)}<span>${esc(note)}</span></li>`;
   }).join("");
-  $("models").innerHTML = `<tr><th>모델</th><th>상태</th><th>중앙값</th><th>80% 구간</th><th>비고</th></tr>${rows}`;
+
+  const okModels = models.filter(([, m]) => m.status === "ok");
+  if (okModels.length) {
+    const rows = okModels.flatMap(([id, m]) => Object.entries(m.sensitivity_p50 || {}).map(([thr, d]) =>
+      `<tr><td>${esc(describeThreshold(id, thr))}${Number(thr) === Number(m.threshold) ? " (현재 기준)" : ""}</td><td class="num">${esc(korDate(d) || "2100년 이후")}</td></tr>`));
+    if (rows.length) {
+      $("sens").innerHTML = `<thead><tr><th>목표</th><th>중앙값</th></tr></thead><tbody>${rows.join("")}</tbody>`;
+      $("sens-section").hidden = false;
+    }
+    $("trust").innerHTML = okModels.map(([id, m]) => {
+      const c = m.backtest_coverage_80;
+      if (c === null || c === undefined) return `<p class="trust">${esc(NAMES[id] || id)}: 데이터가 적어 과거 예측력을 아직 시험하지 못했습니다.</p>`;
+      const verdict = c < 0.5
+        ? "같은 방법이 과거에도 맞지 않았다는 뜻입니다. 위의 80% 구간은 실제 불확실성보다 좁게 그려져 있다고 보셔야 합니다."
+        : (c > 0.95 ? "구간이 필요 이상으로 넓을 수 있습니다." : "구간의 폭이 과거 오차와 대체로 맞았습니다.");
+      return `<p class="trust">과거 데이터의 앞쪽 70%로 같은 계산을 하고 나머지 30%를 예측해 보았습니다. 80% 구간 안에 실제 값이 들어간 비율은 <strong>${pct(c)}</strong>였습니다. ${verdict}</p>`;
+    }).join("");
+    $("trust-section").hidden = false;
+  }
 
   const e = f.ensemble;
-  if (f.status !== "ok" || !e || e.p50 === null) {
-    msg(f.status === "ok" ? `${f.horizon_year}년 이전 도달 확률 50% 미만` : "데이터 부족 — 추정하지 않음");
-    $("summary").textContent = e
-      ? `${f.horizon_year}년까지 도달 확률 ${(e.p_by_horizon * 100).toFixed(0)}%`
-      : "검증된 데이터가 충분해지기 전까지 날짜를 표시하지 않습니다.";
-    if (e) drawBand(e, f.horizon_year);
+  if (f.status !== "ok" || !e) {
+    $("statement").textContent = "검증된 데이터가 아직 부족해서 날짜를 계산하지 않았습니다.";
     return;
   }
+  $("figure").hidden = false;
+  $("figure").hidden = !drawChart(e);
+  let resizeTimer;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawChart(e), 150); });
+  $("facts").innerHTML =
+    `<dt>80% 구간</dt><dd>${esc(korDate(e.p10_date) || "계산 안 됨")}부터 ${esc(korDate(e.p90_date) || "2100년 이후")}까지</dd>` +
+    `<dt>2100년까지 도달할 확률</dt><dd>${pct(e.p_by_horizon)}</dd>`;
+  if (e.p50 === null) {
+    $("statement").textContent = `지금의 추세로는 ${f.horizon_year}년까지 도달할 확률이 절반에 못 미칩니다.`;
+    return;
+  }
+  $("statement").innerHTML = `공개된 AI 성능 추세가 지금처럼 이어진다면, ${esc(korDate(e.p50_date))}까지 도달할 확률이 절반입니다.`;
   const target = yearToMs(e.p50);
   tick(target);
   setInterval(() => tick(target), 1000);
-  $("summary").textContent = `중앙값 ${e.p50_date} · 80% 구간 ${e.p10_date} ~ ${e.p90_date || "기한 이후"} · ${f.horizon_year}년까지 도달 확률 ${(e.p_by_horizon * 100).toFixed(0)}%`;
-  drawBand(e, f.horizon_year);
-}).catch(() => { msg("forecast.json을 불러오지 못했습니다"); });
+}).catch(() => {
+  $("statement").textContent = "계산 결과 파일(forecast.json)을 읽지 못했습니다. 같은 폴더에 파일이 있는지 확인해 주세요.";
+});
 </script>
 </body>
 </html>
