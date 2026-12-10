@@ -1,0 +1,143 @@
+"""테스트용 합성 데이터는 이 파일 안에서만 만들어지며 data/에 절대 쓰지 않는다."""
+import json
+import math
+import shutil
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from agi_clock import collect, ensemble, pipeline, schema, trend
+
+SHA = "0" * 64
+NOW = datetime(2026, 12, 1, tzinfo=timezone.utc)
+URL = "https://example.org/synthetic-test-fixture"
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def synthetic(doubling_months=6.0, n=12, noise=0.0, seed=1):
+    """2020-01-01에 1분, doubling_months마다 2배가 되는 합성 프런티어."""
+    rng = np.random.default_rng(seed)
+    start = date(2020, 1, 1)
+    out = []
+    for i in range(n):
+        d = start + timedelta(days=120 * i)
+        years = trend.to_year(d) - 2020.0
+        v = 2 ** (years * 12 / doubling_months) * math.exp(rng.normal(0, noise))
+        out.append(schema.Observation("time_horizon_minutes", f"m{i}", d, v,
+                                      "minutes", "", URL, NOW, SHA))
+    return out
+
+
+def test_rejects_missing_source():
+    with pytest.raises(ValueError):
+        schema.Observation("time_horizon_minutes", "x", date(2024, 1, 1), 5.0,
+                           "minutes", "", "", NOW, SHA)
+
+
+def test_rejects_missing_hash_and_future_date():
+    with pytest.raises(ValueError):
+        schema.Observation("time_horizon_minutes", "x", date(2024, 1, 1), 5.0,
+                           "minutes", "", URL, NOW, "")
+    with pytest.raises(ValueError):
+        schema.Observation("time_horizon_minutes", "x", date(2030, 1, 1), 5.0,
+                           "minutes", "", URL, NOW, SHA)
+
+
+def test_merge_never_overwrites_and_flags_conflict():
+    a = synthetic(n=4)
+    changed = schema.Observation(a[0].metric, a[0].model, a[0].released, 999.0,
+                                 "minutes", "", URL, NOW, SHA)
+    merged, added, conflicts = schema.merge(a, [changed])
+    assert added == 0
+    assert len(conflicts) == 1
+    assert merged[0].value == a[0].value
+
+
+def test_recovers_known_crossing_time():
+    obs = synthetic(doubling_months=6.0, noise=0.0)
+    s = trend.crossing_samples([o.released for o in obs], [o.value for o in obs], 2 ** 10)
+    assert abs(np.median(s) - 2025.0) < 0.05
+    assert abs(trend.doubling_months([o.released for o in obs], [o.value for o in obs]) - 6.0) < 0.1
+
+
+def test_already_reached_returns_first_crossing():
+    obs = synthetic(n=12)
+    s = trend.crossing_samples([o.released for o in obs], [o.value for o in obs], 2.0)
+    assert np.all(s == s[0]) and s[0] < 2021.0
+
+
+def test_insufficient_data_raises():
+    obs = synthetic(n=3)
+    with pytest.raises(trend.InsufficientData):
+        trend.crossing_samples([o.released for o in obs], [o.value for o in obs], 1e6)
+
+
+def test_beyond_horizon_kept_as_infinity():
+    obs = synthetic(doubling_months=600.0)
+    s = trend.crossing_samples([o.released for o in obs], [o.value for o in obs], 1e9)
+    summary = ensemble.summarize(s)
+    assert summary["p50"] is None and summary["p_by_horizon"] == 0.0
+
+
+def test_backtest_coverage_in_unit_interval():
+    obs = synthetic(noise=0.3, n=20)
+    cov = trend.backtest_coverage([o.released for o in obs], [o.value for o in obs])
+    assert cov is None or 0.0 <= cov <= 1.0
+
+
+def test_ensemble_respects_weights():
+    mixed = ensemble.combine({"a": np.full(10, 2030.0), "b": np.full(10, 2040.0)},
+                             {"a": 1.0, "b": 3.0}, n=40000)
+    assert abs(np.mean(mixed == 2030.0) - 0.25) < 0.01
+
+
+def test_snapshot_and_parse_skips_missing_rows(tmp_path):
+    raw = tmp_path / "src.csv"
+    raw.write_text("name,date,horizon\nA,2023-01-01,5\nB,2023-06-01,\nC,2024-01-01,40\n", encoding="utf-8")
+    meta = collect.snapshot(raw.as_uri(), tmp_path / "raw")
+    source = {"metric": "time_horizon_minutes", "unit": "minutes", "record_url": URL,
+              "columns": {"model": "name", "released": "date", "value": "horizon"}}
+    obs, skipped = collect.to_observations(meta, source)
+    assert len(meta["sha256"]) == 64
+    assert len(obs) == 2 and skipped == 1
+
+
+def test_yaml_records_parse_skips_missing(tmp_path):
+    raw = tmp_path / "src.yaml"
+    raw.write_text(
+        "results:\n"
+        "  model_a:\n    release_date: 2024-01-01\n    metrics:\n      p50:\n        estimate: 12.5\n"
+        "  model_b:\n    release_date: 2024-06-01\n    metrics: {}\n",
+        encoding="utf-8")
+    meta = collect.snapshot(raw.as_uri(), tmp_path / "raw")
+    source = {"metric": "time_horizon_minutes", "unit": "minutes", "record_url": URL,
+              "format": "yaml_records", "records_path": "results",
+              "columns": {"model": "<key>", "released": "release_date", "value": "metrics.p50.estimate"}}
+    obs, skipped = collect.to_observations(meta, source)
+    assert [(o.model, o.value) for o in obs] == [("model_a", 12.5)] and skipped == 1
+
+
+def _make_root(tmp_path, observations):
+    (tmp_path / "config").mkdir()
+    shutil.copy(ROOT / "config" / "definition.json", tmp_path / "config" / "definition.json")
+    schema.save(tmp_path / "data" / "observations.csv", observations)
+    return tmp_path
+
+
+def test_pipeline_with_data_produces_dates(tmp_path):
+    root = _make_root(tmp_path, synthetic(noise=0.2, n=16))
+    pipeline.main(["--offline", "--root", str(root)])
+    f = json.loads((root / "docs" / "forecast.json").read_text(encoding="utf-8"))
+    assert f["status"] == "ok"
+    assert f["ensemble"]["p50_date"] is not None
+    assert f["models"]["training_compute"]["status"] == "disabled"
+
+
+def test_pipeline_without_data_refuses_to_guess(tmp_path):
+    root = _make_root(tmp_path, [])
+    pipeline.main(["--offline", "--root", str(root)])
+    f = json.loads((root / "docs" / "forecast.json").read_text(encoding="utf-8"))
+    assert f["status"] == "insufficient_data"
+    assert f["ensemble"] is None

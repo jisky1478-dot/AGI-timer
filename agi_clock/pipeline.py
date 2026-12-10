@@ -1,0 +1,129 @@
+"""일일 파이프라인: 수집 → 병합 → 모델 적합 → 앙상블 → docs/forecast.json.
+
+실행: python -m agi_clock.pipeline [--offline] [--root 경로]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+from agi_clock import collect, ensemble, schema, trend
+
+
+def with_dates(summary: dict) -> dict:
+    out = dict(summary)
+    for k in ("p10", "p50", "p90"):
+        out[f"{k}_date"] = trend.year_to_iso(summary[k]) if summary[k] is not None else None
+    return out
+
+
+def run_models(observations, definition: dict, seed: int = 0):
+    horizon = float(definition.get("horizon_year", 2100))
+    results, samples, weights = {}, {}, {}
+    for m in definition["models"]:
+        mid = m["id"]
+        if not m.get("enabled"):
+            results[mid] = {"status": "disabled", "reason": m.get("disabled_reason", "")}
+            continue
+        sel = [o for o in observations
+               if o.metric == m["metric"] and (not m["benchmark"] or o.benchmark == m["benchmark"])]
+        dates = [o.released for o in sel]
+        values = [o.value for o in sel]
+        try:
+            s = trend.crossing_samples(dates, values, m["threshold"], kind=m["transform"],
+                                       seed=seed, horizon_year=horizon)
+        except trend.InsufficientData as exc:
+            results[mid] = {"status": "insufficient_data", "reason": str(exc), "n_obs": len(sel)}
+            continue
+        sensitivity = {}
+        for thr in m.get("sensitivity_thresholds", []):
+            s_thr = trend.crossing_samples(dates, values, thr, kind=m["transform"],
+                                           seed=seed, horizon_year=horizon)
+            sensitivity[str(thr)] = with_dates(ensemble.summarize(s_thr))["p50_date"]
+        coverage = trend.backtest_coverage(dates, values, kind=m["transform"], seed=seed)
+        weights[mid] = ensemble.weight_from_coverage(coverage)
+        samples[mid] = s
+        results[mid] = {
+            "status": "ok",
+            "n_obs": len(sel),
+            "threshold": m["threshold"],
+            "threshold_rationale": m.get("threshold_rationale", ""),
+            "summary": with_dates(ensemble.summarize(s)),
+            "sensitivity_p50": sensitivity,
+            "backtest_coverage_80": coverage,
+            "doubling_months": trend.doubling_months(dates, values) if m["transform"] == "log" else None,
+        }
+    return results, samples, weights
+
+
+def build_forecast(observations, definition: dict, previous: dict | None, now: datetime) -> dict:
+    results, samples, weights = run_models(observations, definition)
+    ens = with_dates(ensemble.summarize(ensemble.combine(samples, weights))) if samples else None
+    change = None
+    prev_ens = (previous or {}).get("ensemble")
+    if prev_ens and ens and prev_ens.get("p50") is not None and ens["p50"] is not None:
+        change = {"p50_shift_days": round((ens["p50"] - prev_ens["p50"]) * 365.25, 1),
+                  "previous_generated_at": previous.get("generated_at")}
+    sources = {}
+    for o in observations:
+        sources[(o.source_url, o.raw_sha256)] = o.retrieved_at.isoformat()
+    return {
+        "generated_at": now.isoformat(),
+        "status": "ok" if ens else "insufficient_data",
+        "definition_id": definition["definition_id"],
+        "definition_statement": definition["statement"],
+        "caveats": definition["caveats"],
+        "horizon_year": definition.get("horizon_year", 2100),
+        "n_observations": len(observations),
+        "models": results,
+        "weights": weights,
+        "ensemble": ens,
+        "change_vs_previous": change,
+        "sources": [{"url": u, "sha256": h, "retrieved_at": t} for (u, h), t in sorted(sources.items())],
+    }
+
+
+def main(argv: list[str] | None = None) -> dict:
+    parser = argparse.ArgumentParser(description="AGI 시기 예측 시계 일일 파이프라인")
+    parser.add_argument("--offline", action="store_true", help="수집 없이 저장된 관측값만으로 계산")
+    parser.add_argument("--root", default=".", help="프로젝트 루트")
+    args = parser.parse_args(argv)
+    root = Path(args.root)
+    now = datetime.now(timezone.utc)
+
+    definition = json.loads((root / "config" / "definition.json").read_text(encoding="utf-8"))
+    obs_path = root / "data" / "observations.csv"
+    observations = schema.load(obs_path)
+    report: list[dict] = []
+    if not args.offline:
+        new, report = collect.run_all(root / "config" / "sources.json", root / "data" / "raw")
+        observations, added, conflicts = schema.merge(observations, new)
+        schema.save(obs_path, observations)
+        report.append({"merged_new": added, "conflicts": len(conflicts)})
+        if conflicts:
+            cdir = root / "data" / "conflicts"
+            cdir.mkdir(parents=True, exist_ok=True)
+            (cdir / f"{now:%Y%m%d}.json").write_text(
+                json.dumps(conflicts, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    out = root / "docs" / "forecast.json"
+    previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
+    forecast = build_forecast(observations, definition, previous, now)
+    forecast["collection_report"] = report
+
+    text = json.dumps(forecast, ensure_ascii=False, indent=2)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+    history = root / "data" / "history"
+    history.mkdir(parents=True, exist_ok=True)
+    (history / f"forecast_{now:%Y%m%d}.json").write_text(text, encoding="utf-8")
+
+    e = forecast["ensemble"]
+    print(f"status={forecast['status']} p50={e['p50_date'] if e else None} n_obs={len(observations)}")
+    return forecast
+
+
+if __name__ == "__main__":
+    main()

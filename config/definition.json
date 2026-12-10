@@ -1,0 +1,46 @@
+{
+  "definition_id": "agi-op-v1",
+  "statement": "이 시스템에서 'AGI 도달'은 다음 운영적 정의로 측정한다: 공개된 최상위 AI 시스템이, 숙련된 인간 전문가가 약 1개월(167 작업시간)에 걸쳐 수행하는 소프트웨어·연구 과제를 50% 성공률로 자율 완료하는 시점. 이는 AGI의 여러 정의 중 하나의 대리지표이며, 정의 자체가 학계에서 논쟁 중이다.",
+  "horizon_year": 2100,
+  "caveats": [
+    "추세 외삽은 과거 추세가 지속된다는 가정에 의존한다. 이 가정은 검증된 법칙이 아니라 가설이다.",
+    "벤치마크·과제 기반 지표는 일반지능 그 자체가 아니다(대리지표 문제, Goodhart의 법칙).",
+    "카운트다운 목표 시점은 확률분포의 중앙값이며 예언이 아니다.",
+    "공개된 모델만 반영되며 비공개 내부 모델의 성능은 측정할 수 없다.",
+    "외부 예측(예측 플랫폼, 전문가 설문)은 이 모델에 섞지 않는다."
+  ],
+  "models": [
+    {
+      "id": "time_horizon",
+      "enabled": true,
+      "metric": "time_horizon_minutes",
+      "benchmark": "",
+      "transform": "log",
+      "threshold": 10020,
+      "threshold_rationale": "167시간 x 60분. '1개월 근무시간' 기준의 제안값이며 근거 문헌으로 재검토하고 민감도 분석으로 보완한다.",
+      "sensitivity_thresholds": [2505, 10020, 40080]
+    },
+    {
+      "id": "benchmark_saturation",
+      "enabled": false,
+      "disabled_reason": "포화되지 않았고 오염 위험이 낮으며 인간 전문가 기준선이 공개된 벤치마크를 수집가·분석가가 선정하고 검증한 뒤 활성화한다.",
+      "metric": "benchmark_score",
+      "benchmark": "",
+      "transform": "logit",
+      "threshold": 0.9,
+      "threshold_rationale": "선정한 벤치마크의 공개된 인간 전문가 기준선으로 교체한다.",
+      "sensitivity_thresholds": [0.8, 0.9, 0.95]
+    },
+    {
+      "id": "training_compute",
+      "enabled": false,
+      "disabled_reason": "임계 연산량에 대한 근거 있는 분포를 수학자가 문헌 검토로 정하기 전까지 비활성.",
+      "metric": "training_compute_flop",
+      "benchmark": "",
+      "transform": "log",
+      "threshold": 1e30,
+      "threshold_rationale": "비활성 상태의 예시값이며 근거가 아니다. 활성화 전 반드시 문헌 근거로 교체하고 레드팀 서명을 받는다.",
+      "sensitivity_thresholds": [1e29, 1e30, 1e31]
+    }
+  ]
+}
