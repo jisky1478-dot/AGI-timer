@@ -22,7 +22,10 @@
       "format": "yaml_records",
       "records_path": "results",
       "license": "CC BY 4.0 (페이지 문구: 'The data and plots on this page are licensed under CC BY 4.0. Please attribute to METR.')",
-      "verification_notes": "time-horizons 페이지의 'Raw data available here' 링크가 이 YAML을 가리킴. robots.txt는 /assets/를 막지 않음. 단위는 분(minutes)으로 판단 [Inference]: 페이지 v1.0 내장 데이터의 GPT-5 p50=130.8이 본문 '약 2시간 17분' 서술과 같은 규모. 페이지에 'This page is no longer actively updated. LAST UPDATED September 8, 2026' 표시 → 새 관측값은 더 이상 기대하기 어렵다. METR 자체 배가시간 계산은 p50>16시간 점을 제외한다(YAML 주석)."
+      "verification_notes": "time-horizons 페이지의 'Raw data available here' 링크가 이 YAML을 가리킴. robots.txt는 /assets/를 막지 않음. 단위는 분(minutes)으로 판단 [Inference]: 페이지 v1.0 내장 데이터의 GPT-5 p50=130.8이 본문 '약 2시간 17분' 서술과 같은 규모. 페이지에 'This page is no longer actively updated. LAST UPDATED September 8, 2026' 표시 → 새 관측값은 더 이상 기대하기 어렵다. METR 자체 배가시간 계산은 p50>16시간 점을 제외한다(YAML 주석).",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Task-Completion Time Horizons of Frontier AI Models"
     },
     {
       "id": "epoch_notable_models_compute",
@@ -44,7 +47,10 @@
       "verified_on": "2026-12-10",
       "format": "csv",
       "license": "Creative Commons Attribution (페이지 문구: 'free to use, distribute, and reproduce provided the source and authors are credited')",
-      "verification_notes": "ai-models 페이지의 'Notable models CSV' 링크. 2026-12-10 기준 1104행, 그중 학습 연산량 값이 있는 행 548개. robots.txt는 /data/를 막지 않음. 연산량 상당수는 Epoch의 추정치(Confidence 컬럼). training_compute 모델은 비활성이므로 현재는 수집·보존만 하고 예측에는 쓰지 않는다."
+      "verification_notes": "ai-models 페이지의 'Notable models CSV' 링크. 2026-12-10 기준 1104행, 그중 학습 연산량 값이 있는 행 548개. robots.txt는 /data/를 막지 않음. 연산량 상당수는 Epoch의 추정치(Confidence 컬럼). training_compute 모델은 비활성이므로 현재는 수집·보존만 하고 예측에는 쓰지 않는다.",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Data on AI models"
     }
   ]
 }

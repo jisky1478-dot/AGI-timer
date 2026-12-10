@@ -136,6 +136,7 @@
 
   <section>
     <h2>데이터 출처</h2>
+    <p id="attribution"></p>
     <ul class="sources" id="sources"></ul>
   </section>
 
@@ -238,7 +239,13 @@ loadForecast().then((f) => {
   $("sources").innerHTML = f.sources.length
     ? f.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url.replace(/^https:\/\//, ""))}</a><br><span class="muted">${esc(s.retrieved_at.slice(0, 10))}에 받은 원본, 스냅샷 해시 ${esc(s.sha256.slice(0, 12))}</span></li>`).join("")
     : "<li>아직 검증을 마친 데이터 출처가 없습니다.</li>";
-  $("footer").textContent = `마지막 계산 ${f.generated_at.slice(0, 16).replace("T", " ")} UTC. 관측값 ${f.n_observations.toLocaleString("ko-KR")}개, 정의 버전 ${f.definition_id}. 지난 계산 기록은 저장소의 data/history 폴더에 모두 남아 있습니다.`;
+  const attrs = f.attributions || [];
+  if (attrs.length) {
+    $("attribution").innerHTML = "데이터: " + attrs.map((a) =>
+      `<a href="${esc(a.url)}" rel="noopener">${esc(a.publisher)}</a>${a.title ? ` (${esc(a.title)})` : ""}, <a href="${esc(a.license_url)}" rel="noopener license">${esc(a.license)}</a>`
+    ).join("; ") + ". 원 데이터에서 공개일과 측정값을 추출해 추세 계산에 썼고, 값을 바꾸지는 않았습니다. 이 페이지의 추정과 해석은 데이터 제공 기관의 견해가 아니며, 그 기관들이 이 결과를 검토하거나 보증하지 않았습니다.";
+  }
+  $("footer").textContent = `${attrs.length ? "데이터: " + attrs.map((a) => `${a.publisher} (${a.license})`).join(", ") + ". " : ""}마지막 계산 ${f.generated_at.slice(0, 16).replace("T", " ")} UTC. 관측값 ${f.n_observations.toLocaleString("ko-KR")}개, 정의 버전 ${f.definition_id}. 지난 계산 기록은 저장소의 data/history 폴더에 모두 남아 있습니다.`;
 
   const models = Object.entries(f.models);
   $("models").innerHTML = models.map(([id, m]) => {

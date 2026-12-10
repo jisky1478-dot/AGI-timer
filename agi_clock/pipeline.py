@@ -58,6 +58,16 @@ def run_models(observations, definition: dict, seed: int = 0):
     return results, samples, weights
 
 
+def attributions(sources_path: Path) -> list[dict]:
+    """검증을 마친 소스의 출처 표기 정보 (CC BY 표기 의무)."""
+    if not sources_path.exists():
+        return []
+    cfg = json.loads(sources_path.read_text(encoding="utf-8"))
+    return [{"publisher": s["publisher"], "title": s.get("attribution", ""), "url": s["record_url"],
+             "license": s.get("license_name", ""), "license_url": s.get("license_url", "")}
+            for s in cfg["sources"] if collect.is_verified(s)]
+
+
 def build_forecast(observations, definition: dict, previous: dict | None, now: datetime) -> dict:
     results, samples, weights = run_models(observations, definition)
     ens = None
@@ -116,6 +126,7 @@ def main(argv: list[str] | None = None) -> dict:
     previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
     forecast = build_forecast(observations, definition, previous, now)
     forecast["collection_report"] = report
+    forecast["attributions"] = attributions(root / "config" / "sources.json")
 
     text = json.dumps(forecast, ensure_ascii=False, indent=2)
     out.parent.mkdir(parents=True, exist_ok=True)

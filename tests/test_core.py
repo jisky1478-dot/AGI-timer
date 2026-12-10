@@ -149,3 +149,17 @@ def test_pipeline_without_data_refuses_to_guess(tmp_path):
     f = json.loads((root / "docs" / "forecast.json").read_text(encoding="utf-8"))
     assert f["status"] == "insufficient_data"
     assert f["ensemble"] is None
+    assert f["attributions"] == []
+
+
+def test_attributions_list_only_verified_sources(tmp_path):
+    cfg = {"sources": [
+        {"id": "a", "enabled": True, "publisher": "Pub A", "url": "https://a.example/x.csv",
+         "record_url": "https://a.example/", "license_checked": True, "verified_by": "t",
+         "license_name": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/",
+         "columns": {"model": "m", "released": "d", "value": "v"}},
+        {"id": "b", "enabled": False, "publisher": "Pub B", "record_url": "https://b.example/"}]}
+    p = tmp_path / "sources.json"
+    p.write_text(json.dumps(cfg), encoding="utf-8")
+    out = pipeline.attributions(p)
+    assert [a["publisher"] for a in out] == ["Pub A"] and out[0]["license"] == "CC BY 4.0"

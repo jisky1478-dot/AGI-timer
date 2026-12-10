@@ -93,5 +93,21 @@ window.FORECAST = {
       "merged_new": 0,
       "conflicts": 0
     }
+  ],
+  "attributions": [
+    {
+      "publisher": "METR",
+      "title": "Task-Completion Time Horizons of Frontier AI Models",
+      "url": "https://metr.org/time-horizons/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "publisher": "Epoch AI",
+      "title": "Data on AI models",
+      "url": "https://epoch.ai/data/ai-models",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
   ]
 };
