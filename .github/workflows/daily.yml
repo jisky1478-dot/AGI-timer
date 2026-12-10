@@ -36,7 +36,7 @@ jobs:
           git add data docs
           git diff --cached --quiet || git commit -m "daily forecast $(date -u +%F)"
           git push
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
