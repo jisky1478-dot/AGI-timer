@@ -40,9 +40,18 @@ def year_to_datetime(y: float) -> datetime:
     return datetime.fromtimestamp(start + (y - year) * 365.25 * 86400, tz=timezone.utc)
 
 
+def headline(f: dict | None) -> tuple[str | None, dict, bool]:
+    """(상태, 요약, 하한 여부). 새 forecast.json은 headline을, 예전 파일은 ensemble을 쓴다."""
+    f = f or {}
+    h = f.get("headline")
+    if isinstance(h, dict):
+        return h.get("status"), h.get("summary") or {}, bool(h.get("lower_bound"))
+    return f.get("status"), f.get("ensemble") or {}, False
+
+
 def target_from_forecast(f: dict) -> datetime | None:
-    e = (f or {}).get("ensemble") or {}
-    if f.get("status") != "ok" or e.get("p50") is None:
+    status, e, _ = headline(f)
+    if status != "ok" or e.get("p50") is None:
         return None
     return year_to_datetime(float(e["p50"]))
 
@@ -65,13 +74,13 @@ def lines_for(f: dict | None, now: datetime) -> tuple[str, str, str]:
     """(윗줄, 큰 숫자, 아랫줄)."""
     if not f:
         return ("AGI 도달 시점 추정", "불러오는 중", "")
-    if f.get("status") != "ok" or not f.get("ensemble"):
+    status, e, lower = headline(f)
+    if status != "ok" or not e:
         return ("AGI 도달 시점 추정", "데이터 부족", "검증된 데이터가 부족해 날짜를 계산하지 않았습니다")
-    e = f["ensemble"]
     target = target_from_forecast(f)
     if target is None:
         return ("AGI 도달 시점 추정", f"{f.get('horizon_year', 2100)}년 이후", "기한 안 도달 확률 50% 미만")
-    top = f"AGI 중앙값 {kor_date(e.get('p50_date'))}까지"
+    top = f"AGI 중앙값{'(하한)' if lower else ''} {kor_date(e.get('p50_date'))}까지"
     rem = split_remaining(target, now)
     big = "중앙값 시점 경과" if rem is None else f"{rem[0]:,}일 {rem[1]:02d}:{rem[2]:02d}:{rem[3]:02d}"
     lo, hi = e.get("p10_date"), e.get("p90_date")

@@ -14,7 +14,8 @@
 
 ## 정의
 
-- `agi-op-v1` (`config/definition.json`): METR 시간 지평(50% 성공 기준 과제 길이)이 기준값에 도달하는 시점.
+- **대표(맨 위 카운트다운)** `agi-composite-v1` (`config/agi_composite.json`, 2026-12-10부터): AGI 정의 논문 다섯 편의 기준을 옮긴 네 측정치(METR TH1.1+TH2 시간 지평 ≥ 167시간, ARC-AGI-2 ≥ 85%, SimpleQA Verified ≥ 95%, Remote Labor Index ≥ 50%)가 모두 넘는 시점. 장기 기억 저장이 측정되지 않아 하한이다.
+- 비교용 `agi-op-v1` (`config/definition.json`): METR TH1.1 시간 지평(50% 성공 기준 과제 길이)이 기준값에 도달하는 시점. 2026-12-09까지의 대표 정의.
 - `labor-cost-v1` (`config/labor.json`): GDPval 비용 모형(arXiv 2510.04374, 부록 A.2.1)에 따른 AI·인간 노동 비용 교차 시점.
 
 정의를 바꾸면 결과의 의미가 바뀌므로 `definition_id`를 새로 붙이고 이전 기록은 지우지 않습니다.

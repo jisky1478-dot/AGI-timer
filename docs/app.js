@@ -158,11 +158,11 @@ function renderComposite(C) {
     const s = C.summary;
     const bind = Object.entries(C.binding_share).sort((a, b) => b[1] - a[1])[0];
     const bindLabel = C.components.find((c) => c.id === bind[0]).label;
-    $("composite-lead").innerHTML = `AGI 정의 논문들이 제시한 기준을 공개 벤치마크 네 개로 옮겨, 넷이 <strong>모두</strong> 기준을 넘는 시점을 따로 계산했습니다. 중앙값은 <strong>${esc(korDate(s.p50_date))}</strong>, 80% 구간은 ${esc(korDate(s.p10_date))}부터 ${esc(korDate(s.p90_date) || "2100년 이후")}까지이고, 2100년까지 도달할 확률은 ${pct(s.p_by_horizon)}입니다. 가장 늦게 넘을 것으로 보이는 항목은 ‘${esc(bindLabel)}’입니다(표본의 ${pct(bind[1])}).`;
+    $("composite-lead").innerHTML = `맨 위 날짜는 아래 네 항목이 <strong>모두</strong> 기준을 넘는 시점입니다. 계산 표본마다 네 항목의 도달 시점 가운데 가장 늦은 것을 골랐습니다. 가장 늦게 넘을 것으로 보이는 항목은 ‘${esc(bindLabel)}’입니다(표본의 ${pct(bind[1])}).`;
   } else {
     $("composite-lead").textContent = `보조 지표를 계산하지 못했습니다. ${C.reason || ""}`;
   }
-  $("composite-how").textContent = `${C.statement} 위 맨 위의 카운트다운은 이 지표가 아니라 기존 정의(한 달짜리 과제 시간 지평)를 따릅니다.`;
+  $("composite-how").textContent = C.aggregation;
   $("composite-table").innerHTML = `<thead><tr><th>항목</th><th>기준</th><th>현재 최고</th><th>넘는 시점</th></tr></thead><tbody>` +
     C.components.map((c) => {
       const best = c.best ? `${fmtVal(c.best.value, c.unit)}<small>${esc(c.best.model)}</small>` : "자료 없음";
@@ -188,6 +188,31 @@ function renderBoard(B) {
   $("board-section").hidden = false;
 }
 
+function renderOld(f, isComposite) {
+  $("models-h").textContent = isComposite ? "비교용: 한 달짜리 과제 하나만 볼 때 (agi-op-v1)" : "모델별 상태";
+  $("caveats-h").textContent = isComposite ? "비교용 정의가 기대고 있는 가정" : "이 추정이 기대고 있는 가정";
+  $("composite-h").textContent = isComposite ? "네 가지 기준과 현재 위치" : "논문 기준으로 보면 (보조 지표)";
+}
+
+function renderCompositeTrust(C) {
+  if (!C || !C.components) return;
+  const proj = C.components.filter((c) => c.status === "projected");
+  $("trust").innerHTML = `<p class="trust">항목마다 과거 데이터의 앞쪽 70%로 같은 계산을 하고 나머지 30%를 예측해 보았습니다. 80% 구간 안에 실제 값이 들어간 비율입니다.</p><ul class="models">` +
+    proj.map((c) => {
+      const v = c.backtest_coverage_80;
+      const verdict = v === null || v === undefined ? "데이터가 적어 시험하지 못했습니다."
+        : (v < 0.5 ? "과거에도 맞지 않았습니다. 이 항목의 구간은 실제 불확실성보다 좁다고 보셔야 합니다." : (v > 0.95 ? "구간이 필요 이상으로 넓을 수 있습니다." : "과거 오차와 대체로 맞았습니다."));
+      return `<li><b>${esc(c.label)}</b>, ${v === null || v === undefined ? "–" : pct(v)}<span>${esc(verdict)}</span></li>`;
+    }).join("") + "</ul>";
+  $("trust-section").hidden = false;
+  const rows = C.components.flatMap((c) => Object.entries(c.sensitivity_p50 || {}).map(([thr, d]) =>
+    `<tr><td>${esc(c.label)}: ${esc(fmtVal(Number(thr), c.unit))}${Number(thr) === Number(c.threshold) ? " (현재 기준)" : ""}</td><td class="num">${esc(korDate(d) || "2100년 이후")}</td></tr>`));
+  if (rows.length) {
+    $("sens").innerHTML = `<thead><tr><th>항목별 목표</th><th>그 항목이 넘는 시점(중앙값)</th></tr></thead><tbody>${rows.join("")}</tbody>`;
+    $("sens-section").hidden = false;
+  }
+}
+
 function describeThreshold(id, thr) {
   if (id === "time_horizon") {
     const hours = Number(thr) / 60;
@@ -204,7 +229,10 @@ const loadForecast = () => fetch("forecast.json", {cache: "no-store"})
 loadForecast().then((f) => {
   const gen = new Date(f.generated_at);
   $("stamp").textContent = `${gen.getUTCFullYear()}년 ${gen.getUTCMonth() + 1}월 ${gen.getUTCDate()}일 계산`;
-  $("definition").textContent = f.definition_statement;
+  const H = f.headline || {definition_id: f.definition_id, status: f.status, summary: f.ensemble, histogram: f.ensemble && f.ensemble.histogram, lower_bound: false};
+  const isComposite = H.definition_id === (f.composite && f.composite.definition_id);
+  $("definition").textContent = isComposite ? f.composite.statement : f.definition_statement;
+  renderOld(f, isComposite);
   renderComposite(f.composite);
   renderBoard(f.leaderboard);
   $("caveats").innerHTML = f.caveats.map((c) => `<li>${esc(c)}</li>`).join("");
@@ -217,7 +245,7 @@ loadForecast().then((f) => {
       `<a href="${esc(a.url)}" rel="noopener noreferrer">${esc(a.publisher)}</a>${a.title ? ` (${esc(a.title)})` : ""}, <a href="${esc(a.license_url)}" rel="noopener noreferrer license">${esc(a.license)}</a>`
     ).join("; ") + ". 원 데이터에서 공개일과 측정값을 추출해 추세 계산에 썼고, 값을 바꾸지는 않았습니다. 이 페이지의 추정과 해석은 데이터 제공 기관의 견해가 아니며, 그 기관들이 이 결과를 검토하거나 보증하지 않았습니다.";
   }
-  $("footer").textContent = `${attrs.length ? "데이터: " + attrs.map((a) => `${a.publisher} (${a.license})`).join(", ") + ". " : ""}마지막 계산 ${f.generated_at.slice(0, 16).replace("T", " ")} UTC. 관측값 ${f.n_observations.toLocaleString("ko-KR")}개, 정의 버전 ${f.definition_id}. 지난 계산 기록은 저장소의 data/history 폴더에 모두 남아 있습니다.`;
+  $("footer").textContent = `${attrs.length ? "데이터: " + attrs.map((a) => `${a.publisher} (${a.license})`).join(", ") + ". " : ""}마지막 계산 ${f.generated_at.slice(0, 16).replace("T", " ")} UTC. 관측값 ${f.n_observations.toLocaleString("ko-KR")}개, 정의 버전 ${H.definition_id}${isComposite ? ` (비교용 ${f.definition_id})` : ""}. 지난 계산 기록은 저장소의 data/history 폴더에 모두 남아 있습니다.`;
 
   const models = Object.entries(f.models);
   $("models").innerHTML = models.map(([id, m]) => {
@@ -228,7 +256,8 @@ loadForecast().then((f) => {
   }).join("");
 
   const okModels = models.filter(([, m]) => m.status === "ok");
-  if (okModels.length) {
+  if (isComposite) renderCompositeTrust(f.composite);
+  else if (okModels.length) {
     const rows = okModels.flatMap(([id, m]) => Object.entries(m.sensitivity_p50 || {}).map(([thr, d]) =>
       `<tr><td>${esc(describeThreshold(id, thr))}${Number(thr) === Number(m.threshold) ? " (현재 기준)" : ""}</td><td class="num">${esc(korDate(d) || "2100년 이후")}</td></tr>`));
     if (rows.length) {
@@ -247,9 +276,9 @@ loadForecast().then((f) => {
   }
 
   renderLabor(f.labor);
-  const e = f.ensemble;
-  if (f.status !== "ok" || !e) {
-    $("statement").textContent = "검증된 데이터가 아직 부족해서 날짜를 계산하지 않았습니다.";
+  const e = H.summary ? Object.assign({}, H.summary, {histogram: H.histogram}) : null;
+  if (H.status !== "ok" || !e) {
+    $("statement").textContent = `검증된 데이터가 아직 부족해서 날짜를 계산하지 않았습니다. ${H.reason || ""}`;
     return;
   }
   $("figure").hidden = false;
@@ -258,12 +287,15 @@ loadForecast().then((f) => {
   window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawChart(e), 150); });
   $("facts").innerHTML =
     `<dt>80% 구간</dt><dd>${esc(korDate(e.p10_date) || "계산 안 됨")}부터 ${esc(korDate(e.p90_date) || "2100년 이후")}까지</dd>` +
-    `<dt>2100년까지 도달할 확률</dt><dd>${pct(e.p_by_horizon)}</dd>`;
+    `<dt>2100년까지 도달할 확률</dt><dd>${pct(e.p_by_horizon)}</dd>` +
+    (isComposite && f.ensemble ? `<dt>한 달짜리 과제 기준만 보면</dt><dd>${esc(korDate(f.ensemble.p50_date) || "2100년 이후")}</dd>` : "");
   if (e.p50 === null) {
     $("statement").textContent = `지금의 추세로는 ${f.horizon_year}년까지 도달할 확률이 절반에 못 미칩니다.`;
     return;
   }
-  $("statement").innerHTML = `공개된 AI 성능 추세가 지금처럼 이어진다면, ${esc(korDate(e.p50_date))}까지 도달할 확률이 절반입니다.`;
+  $("statement").innerHTML = isComposite
+    ? `AGI 정의 논문들이 내건 네 가지 기준을 공개 AI가 모두 넘는 시점은, 지금 추세가 이어진다면 ${esc(korDate(e.p50_date))}까지일 확률이 절반입니다. 장기 기억은 아직 잴 방법이 없어 빠져 있으므로 이 날짜는 가장 이른 경우에 가깝습니다.`
+    : `공개된 AI 성능 추세가 지금처럼 이어진다면, ${esc(korDate(e.p50_date))}까지 도달할 확률이 절반입니다.`;
   const target = yearToMs(e.p50);
   tick(target);
   // 다음 정각 초에 맞춰 시작해 화면의 초가 컴퓨터 시계와 같이 넘어가게 한다

@@ -40,3 +40,14 @@ def test_reads_real_forecast_file():
     if f["status"] == "ok" and f["ensemble"]["p50"] is not None:
         assert widget.kor_date(f["ensemble"]["p50_date"]) in top
         assert big.split("일")[0].replace(",", "").isdigit()
+
+
+def test_widget_prefers_headline_and_marks_lower_bound():
+    f = {"status": "ok", "generated_at": "2026-12-10T08:30:00+00:00",
+         "ensemble": {"p50": 2028.693, "p50_date": "2028-09-10", "p10_date": "2028-01-08", "p90_date": "2029-03-02"},
+         "headline": {"definition_id": "agi-composite-v1", "status": "ok", "lower_bound": True,
+                      "summary": {"p50": 2027.699, "p50_date": "2027-09-13", "p10_date": "2027-06-15", "p90_date": "2028-03-31"}}}
+    top, _, bottom = widget.lines_for(f, datetime(2026, 12, 10, tzinfo=timezone.utc))
+    assert "(하한)" in top and "2027년 9월 13일" in top and "2027.06–2028.03" in bottom
+    f["headline"]["status"] = "insufficient_data"  # 대표 정의를 못 구하면 다른 날짜로 바꿔 보이지 않는다
+    assert widget.lines_for(f, datetime(2026, 12, 10, tzinfo=timezone.utc))[1] == "데이터 부족"

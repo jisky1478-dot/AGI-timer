@@ -107,6 +107,19 @@ def build_forecast(observations, definition: dict, previous: dict | None, now: d
     }
 
 
+def choose_headline(forecast: dict, comp_cfg: dict | None) -> dict:
+    """맨 위 카운트다운에 쓸 정의. 복합 정의가 대표로 지정됐는데 계산할 수 없으면 날짜를 비워 둔다
+    (다른 정의의 날짜로 몰래 바꿔 보이지 않는다)."""
+    if comp_cfg and comp_cfg.get("headline"):
+        c = forecast["composite"]
+        return {"definition_id": c["definition_id"], "status": c["status"], "lower_bound": c["lower_bound"],
+                "summary": c.get("summary"), "histogram": c.get("histogram"), "reason": c.get("reason", "")}
+    e = forecast["ensemble"]
+    return {"definition_id": forecast["definition_id"], "status": forecast["status"], "lower_bound": False,
+            "summary": {k: v for k, v in e.items() if k != "histogram"} if e else None,
+            "histogram": e.get("histogram") if e else None, "reason": ""}
+
+
 def main(argv: list[str] | None = None) -> dict:
     parser = argparse.ArgumentParser(description="AGI 시기 예측 시계 일일 파이프라인")
     parser.add_argument("--offline", action="store_true", help="수집 없이 저장된 관측값만으로 계산")
@@ -141,8 +154,11 @@ def main(argv: list[str] | None = None) -> dict:
                                       now.date(), horizon=float(definition.get("horizon_year", 2100)))
 
     comp_cfg = root / "config" / "agi_composite.json"
-    if comp_cfg.exists():  # 보조 정의: 대표 카운트다운(agi-op-v1)과 섞지 않는다
-        forecast["composite"] = composite.run(observations, json.loads(comp_cfg.read_text(encoding="utf-8")))
+    comp = None
+    if comp_cfg.exists():  # 두 정의의 표본은 섞지 않는다. 어느 것을 맨 위에 보일지만 고른다
+        comp = json.loads(comp_cfg.read_text(encoding="utf-8"))
+        forecast["composite"] = composite.run(observations, comp)
+    forecast["headline"] = choose_headline(forecast, comp)
     th2 = [o for o in observations if o.metric == "time_horizon_minutes_th2"]
     forecast["leaderboard"] = leaderboard.build(root / "data" / "raw", th2_observations=th2)
 
@@ -157,9 +173,9 @@ def main(argv: list[str] | None = None) -> dict:
     (history / f"forecast_{now:%Y%m%dT%H%M%SZ}.json").write_text(text, encoding="utf-8")
 
     e = forecast["ensemble"]
-    print(f"status={forecast['status']} p50={e['p50_date'] if e else None} n_obs={len(observations)}")
-    c = forecast.get("composite") or {}
-    print(f"composite status={c.get('status')} p50={(c.get('summary') or {}).get('p50_date')}")
+    print(f"agi-op-v1 status={forecast['status']} p50={e['p50_date'] if e else None} n_obs={len(observations)}")
+    h = forecast["headline"]
+    print(f"headline={h['definition_id']} status={h['status']} p50={(h.get('summary') or {}).get('p50_date')}")
     return forecast
 
 

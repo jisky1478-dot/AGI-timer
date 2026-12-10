@@ -1,5 +1,5 @@
 window.FORECAST = {
-  "generated_at": "2026-12-10T14:15:04.000660+00:00",
+  "generated_at": "2026-12-10T14:18:42.954098+00:00",
   "status": "ok",
   "definition_id": "agi-op-v1",
   "definition_statement": "이 시스템에서 'AGI 도달'은 다음 운영적 정의로 측정한다: 공개된 최상위 AI 시스템이, 숙련된 인간 전문가가 약 1개월(167 작업시간)에 걸쳐 수행하는 소프트웨어·연구 과제를 50% 성공률로 자율 완료하는 시점. 이는 AGI의 여러 정의 중 하나의 대리지표이며, 정의 자체가 학계에서 논쟁 중이다.",
@@ -84,7 +84,7 @@ window.FORECAST = {
   },
   "change_vs_previous": {
     "p50_shift_days": 0.0,
-    "previous_generated_at": "2026-12-10T14:13:32.291659+00:00"
+    "previous_generated_at": "2026-12-10T14:15:04.000660+00:00"
   },
   "sources": [
     {
@@ -372,11 +372,11 @@ window.FORECAST = {
   },
   "composite": {
     "definition_id": "agi-composite-v1",
-    "status_note": "보조 지표. 화면 맨 위 카운트다운(agi-op-v1)을 대체하지 않는다. 대표 정의를 바꾸려면 저장소 주인의 승인이 필요하다.",
+    "status_note": "대표 정의. 2026-12-10 저장소 주인 승인으로 화면 맨 위 카운트다운이 agi-op-v1에서 이 정의로 바뀌었다. agi-op-v1은 비교용으로 계속 계산한다.",
     "statement": "다음 네 가지 공개 측정치가 모두 기준을 넘는 첫 시점. (1) 소프트웨어·연구 과제에서 사람 전문가가 한 달(167시간) 걸리는 일을 50% 확률로 해냄, (2) 처음 보는 추상 추론 퍼즐(ARC-AGI-2)을 85% 이상 풂, (3) 도구 없이 사실 질문(SimpleQA Verified)에 95% 이상 맞힘(=틀린 답 5% 미만), (4) 실제 프리랜서 의뢰 프로젝트(Remote Labor Index)의 절반 이상을 사람 전문가 수준으로 납품함. 장기 기억 저장 능력은 공개 시계열이 없어 빠져 있으므로, 이 날짜는 'AGI 도달 시점'이 아니라 '이보다 먼저일 수는 없는 시점(하한)'으로 읽어야 한다 [Inference].",
     "aggregation": "모든 구성요소가 기준을 넘어야 하므로(가장 약한 고리), 부트스트랩 표본마다 구성요소별 도달 연도의 최댓값을 취한다. 구성요소 사이의 오차는 서로 독립이라고 가정한다.",
     "caveats": [
-      "보조 지표다. 네 시험 모두 사람 기준선이나 '통과'의 의미가 논문마다 다르며, 여기서 고른 기준값은 이 프로젝트의 해석이다 [Inference].",
+      "네 시험 모두 사람 기준선이나 '통과'의 의미가 논문마다 다르며, 여기서 고른 기준값은 이 프로젝트의 해석이다 [Inference].",
       "장기 기억 저장이 빠져 있어 이 날짜는 하한이다. 그 능력이 늦게 오면 실제 AGI 시점은 더 늦다.",
       "각 구성요소의 오차를 독립으로 놓고 최댓값을 취했다. 실제로는 서로 상관이 있어 구간이 달라질 수 있다.",
       "부트스트랩 구간은 '추세가 그대로 이어진다면'의 불확실성만 담는다. 추세가 꺾이거나 가속하는 경우는 담지 않는다.",
@@ -826,6 +826,39 @@ window.FORECAST = {
       "economic_work": 0.001
     }
   },
+  "headline": {
+    "definition_id": "agi-composite-v1",
+    "status": "ok",
+    "lower_bound": true,
+    "summary": {
+      "p10": 2027.452,
+      "p50": 2027.699,
+      "p90": 2028.246,
+      "p_by_horizon": 1.0,
+      "n_samples": 4000,
+      "p10_date": "2027-06-15",
+      "p50_date": "2027-09-13",
+      "p90_date": "2028-03-31"
+    },
+    "histogram": {
+      "bin_start": 2027.0,
+      "bin_width": 0.25,
+      "counts": [
+        1,
+        834,
+        1350,
+        810,
+        612,
+        238,
+        118,
+        36,
+        1
+      ],
+      "n_beyond_horizon": 0,
+      "n_samples": 4000
+    },
+    "reason": ""
+  },
   "leaderboard": {
     "status": "ok",
     "ranked_by": "Epoch Capabilities Index (ECI)",
@@ -1147,7 +1180,7 @@ window.FORECAST = {
       "url": "https://epoch.ai/data/benchmark_data.zip",
       "record_url": "https://epoch.ai/benchmarks",
       "sha256": "20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff",
-      "retrieved_at": "2026-12-10T14:15:07.812811+00:00"
+      "retrieved_at": "2026-12-10T14:18:46.401275+00:00"
     }
   }
 };

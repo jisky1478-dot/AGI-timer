@@ -318,3 +318,12 @@ def test_leaderboard_maps_versions_to_groups(tmp_path):
 def test_leaderboard_without_snapshot_refuses(tmp_path):
     from agi_clock import leaderboard
     assert leaderboard.build(tmp_path)["status"] == "insufficient_data"
+
+
+def test_headline_does_not_fall_back_silently():
+    forecast = {"definition_id": "agi-op-v1", "status": "ok", "ensemble": {"p50": 2028.0, "histogram": {}},
+                "composite": {"definition_id": "agi-composite-v1", "status": "insufficient_data",
+                              "lower_bound": True, "reason": "x"}}
+    h = pipeline.choose_headline(forecast, {"headline": True})
+    assert h["definition_id"] == "agi-composite-v1" and h["status"] == "insufficient_data" and h["summary"] is None
+    assert pipeline.choose_headline(forecast, None)["definition_id"] == "agi-op-v1"
