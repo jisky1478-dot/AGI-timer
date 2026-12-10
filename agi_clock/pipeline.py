@@ -120,6 +120,8 @@ def main(argv: list[str] | None = None) -> dict:
     text = json.dumps(forecast, ensure_ascii=False, indent=2)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
+    # 파일을 더블클릭해 열 때(file://)는 fetch가 막히므로 같은 내용을 스크립트로도 둔다
+    (out.parent / "forecast.js").write_text(f"window.FORECAST = {text};\n", encoding="utf-8")
     history = root / "data" / "history"
     history.mkdir(parents=True, exist_ok=True)
     (history / f"forecast_{now:%Y%m%d}.json").write_text(text, encoding="utf-8")

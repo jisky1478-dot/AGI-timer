@@ -33,6 +33,7 @@
   .statement { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.32; font-weight: 300;
                letter-spacing: -0.015em; margin: 48px 0 20px; max-width: 22em; word-break: keep-all; }
   .countdown { font-size: 20px; margin: 0 0 28px; }
+  .now-line { font-size: 14px; color: var(--pencil); margin: -20px 0 28px; }
   .countdown span { display: inline-block; min-width: 1.2em; text-align: right; font-weight: 600; }
 
   .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 24px; margin: 0; font-size: 15px; }
@@ -99,6 +100,7 @@
 
   <p class="statement" id="statement">계산 결과를 불러오고 있습니다.</p>
   <p class="countdown" id="countdown" aria-live="off"></p>
+  <p class="now-line" id="now-line"></p>
   <dl class="facts" id="facts"></dl>
 
   <figure id="figure" hidden>
@@ -139,6 +141,7 @@
 
   <footer id="footer"></footer>
 </main>
+<script src="forecast.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -150,7 +153,9 @@ const pct = (p) => `${Math.round(p * 100)}%`;
 const NAMES = { time_horizon: "과제 시간지평 추세", benchmark_saturation: "벤치마크 포화", training_compute: "학습 연산량" };
 const STATUS = { ok: "계산함", disabled: "꺼져 있음", insufficient_data: "데이터 부족" };
 
+const clockFmt = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
 function tick(target) {
+  $("now-line").textContent = `지금 이 컴퓨터의 시각 ${clockFmt.format(new Date())}, 이 시각을 기준으로 1초마다 다시 셉니다.`;
   const ms = target - Date.now();
   if (ms <= 0) { $("countdown").textContent = "중앙값 날짜가 지났습니다. 다음 계산에서 다시 추정합니다."; return; }
   const s = Math.floor(ms / 1000);
@@ -220,7 +225,12 @@ function describeThreshold(id, thr) {
   return String(thr);
 }
 
-fetch("forecast.json", {cache: "no-store"}).then((r) => r.json()).then((f) => {
+// 웹 서버에서는 최신 forecast.json을 읽고, 파일로 열었을 때는 forecast.js의 같은 내용을 쓴다
+const loadForecast = () => fetch("forecast.json", {cache: "no-store"})
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .catch((err) => { if (window.FORECAST) return window.FORECAST; throw err; });
+
+loadForecast().then((f) => {
   const gen = new Date(f.generated_at);
   $("stamp").textContent = `${gen.getUTCFullYear()}년 ${gen.getUTCMonth() + 1}월 ${gen.getUTCDate()}일 계산`;
   $("definition").textContent = f.definition_statement;
@@ -276,9 +286,11 @@ fetch("forecast.json", {cache: "no-store"}).then((r) => r.json()).then((f) => {
   $("statement").innerHTML = `공개된 AI 성능 추세가 지금처럼 이어진다면, ${esc(korDate(e.p50_date))}까지 도달할 확률이 절반입니다.`;
   const target = yearToMs(e.p50);
   tick(target);
-  setInterval(() => tick(target), 1000);
+  // 다음 정각 초에 맞춰 시작해 화면의 초가 컴퓨터 시계와 같이 넘어가게 한다
+  setTimeout(() => { tick(target); setInterval(() => tick(target), 1000); }, 1000 - (Date.now() % 1000));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(target); });
 }).catch(() => {
-  $("statement").textContent = "계산 결과 파일(forecast.json)을 읽지 못했습니다. 같은 폴더에 파일이 있는지 확인해 주세요.";
+  $("statement").textContent = "계산 결과 파일을 읽지 못했습니다. index.html과 같은 폴더에 forecast.json 또는 forecast.js가 있는지 확인해 주세요.";
 });
 </script>
 </body>

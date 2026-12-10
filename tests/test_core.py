@@ -139,6 +139,8 @@ def test_pipeline_with_data_produces_dates(tmp_path):
     assert f["status"] == "ok"
     assert f["ensemble"]["p50_date"] is not None
     assert f["models"]["training_compute"]["status"] == "disabled"
+    js = (root / "docs" / "forecast.js").read_text(encoding="utf-8")
+    assert js.startswith("window.FORECAST = ") and json.loads(js[len("window.FORECAST = "):].rstrip().rstrip(";")) == f
 
 
 def test_pipeline_without_data_refuses_to_guess(tmp_path):
