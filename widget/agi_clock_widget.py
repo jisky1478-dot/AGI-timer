@@ -92,10 +92,23 @@ def _ssl_context():
         return ssl.create_default_context()
 
 
+MAX_BYTES = 2 * 1024 * 1024  # forecast.json은 수십 KB다. 그보다 훨씬 크면 받지 않는다.
+
+
 def fetch_forecast(url: str = DATA_URL, timeout: int = 20) -> dict:
+    if not url.startswith("https://"):
+        raise ValueError("https 주소만 사용합니다")
     req = urllib.request.Request(url, headers={"User-Agent": "agi-clock-widget/1.0", "Cache-Control": "no-cache"})
     with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        if not resp.geturl().startswith("https://"):
+            raise ValueError("https가 아닌 주소로 넘겨졌습니다")
+        body = resp.read(MAX_BYTES + 1)
+    if len(body) > MAX_BYTES:
+        raise ValueError("응답이 너무 큽니다")
+    data = json.loads(body.decode("utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("예상한 형식이 아닙니다")
+    return data
 
 
 def load_json(path: Path, default):

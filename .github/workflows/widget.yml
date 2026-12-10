@@ -21,15 +21,18 @@ jobs:
           - os: macos-latest
             artifact: AGI-Clock-macos
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     env:
       PYTHONIOENCODING: utf-8   # Windows 콘솔 기본 인코딩(cp1252)은 한국어를 출력하지 못한다
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install pyinstaller certifi
+        run: pip install -r widget/requirements-build.txt
       - name: Check that the widget module loads
         run: python -c "import importlib.util as u; s=u.spec_from_file_location('w','widget/agi_clock_widget.py'); m=u.module_from_spec(s); s.loader.exec_module(m); print(m.lines_for(None, None))"
       - name: Build

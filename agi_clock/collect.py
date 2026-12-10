@@ -12,13 +12,21 @@ from pathlib import Path
 from agi_clock.schema import Observation
 
 USER_AGENT = "agi-clock-research-bot/0.1"
+MAX_BYTES = 50 * 1024 * 1024  # 원본이 비정상적으로 크면 받지 않는다(디스크·메모리 보호)
 
 
 def snapshot(url: str, raw_dir: Path) -> dict:
+    # 원격은 https만 받는다. file://은 테스트용 로컬 파일이며, 설정 원본은 is_verified에서 https로 제한된다.
+    if not url.startswith(("https://", "file://")):
+        raise ValueError(f"https가 아닌 주소는 받지 않음: {url}")
     raw_dir.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=60) as resp:
-        data = resp.read()
+        if url.startswith("https://") and not resp.geturl().startswith("https://"):
+            raise ValueError(f"https가 아닌 주소로 넘겨짐: {resp.geturl()}")
+        data = resp.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES:
+        raise ValueError(f"원본이 {MAX_BYTES} 바이트를 넘음: {url}")
     sha = hashlib.sha256(data).hexdigest()
     now = datetime.now(timezone.utc)
     existing = sorted(raw_dir.glob(f"*_{sha[:12]}.raw"))
@@ -111,7 +119,7 @@ def is_verified(source: dict) -> bool:
     cols = source.get("columns", {})
     return bool(
         source.get("enabled")
-        and source.get("url")
+        and str(source.get("url", "")).startswith("https://")
         and str(source.get("record_url", "")).startswith("https://")
         and source.get("license_checked")
         and source.get("verified_by")
@@ -133,6 +141,12 @@ def run_all(sources_path: Path, raw_dir: Path) -> tuple[list[Observation], list[
         except Exception as exc:  # 수집 실패 시 이전 데이터를 유지하고 값을 지어내지 않는다
             report.append({"source": source["id"], "status": "error",
                            "error": f"{type(exc).__name__}: {exc}"})
+            continue
+        if not got:
+            # 검증된 원본에서 0행이면 형식이나 컬럼 이름이 바뀌었을 가능성이 크다. 조용히 넘기지 않는다.
+            report.append({"source": source["id"], "status": "error",
+                           "error": f"관측값 0행(건너뛴 행 {skipped}): 원본 컬럼 이름이 바뀌었을 수 있음",
+                           "sha256": meta["sha256"]})
             continue
         observations.extend(got)
         report.append({"source": source["id"], "status": "ok", "rows": len(got),

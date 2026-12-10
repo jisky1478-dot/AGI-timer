@@ -5,10 +5,8 @@ on:
     - cron: "17 21 * * *"   # UTC 21:17 = 매일 06:17 KST
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+# 기본은 권한 없음. 각 작업이 필요한 권한만 받는다.
+permissions: {}
 
 concurrency:
   group: daily-forecast
@@ -17,6 +15,9 @@ concurrency:
 jobs:
   forecast:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write   # data/, docs/ 커밋을 위해서만
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,6 +44,10 @@ jobs:
   deploy:
     needs: forecast
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

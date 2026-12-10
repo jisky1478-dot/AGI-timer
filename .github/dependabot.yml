@@ -1,0 +1,15 @@
+# 의존성·Actions 보안 업데이트를 주 1회 PR로 받는다(자동 병합하지 않음).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /widget
+    schedule:
+      interval: weekly

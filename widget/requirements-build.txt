@@ -1,0 +1,3 @@
+# 위젯 빌드 전용(GitHub Actions). 버전 고정.
+pyinstaller==6.22.3
+certifi==2026.11.20

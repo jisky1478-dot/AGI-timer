@@ -210,3 +210,41 @@ def test_csv_in_zip_source(tmp_path):
               "columns": {"model": "Model version", "released": "Release date", "value": "Win Rate (%)"}}
     obs, skipped = collect.to_observations(meta, source)
     assert [(o.model, o.value) for o in obs] == [("a", 0.3)] and skipped == 1
+
+
+def test_collector_refuses_non_https_and_oversize(tmp_path, monkeypatch):
+    with pytest.raises(ValueError):
+        collect.snapshot("http://example.org/x.csv", tmp_path)
+    src = {"enabled": True, "url": "http://example.org/x.csv", "record_url": URL,
+           "license_checked": True, "verified_by": "t",
+           "columns": {"model": "m", "released": "d", "value": "v"}}
+    assert not collect.is_verified(src)
+    assert collect.is_verified({**src, "url": "https://example.org/x.csv"})
+
+    class Big:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def geturl(self): return "https://example.org/x.csv"
+        def read(self, n=-1): return b"x" * n
+
+    monkeypatch.setattr(collect, "MAX_BYTES", 10)
+    monkeypatch.setattr(collect.urllib.request, "urlopen", lambda *a, **k: Big())
+    with pytest.raises(ValueError):
+        collect.snapshot("https://example.org/x.csv", tmp_path)
+
+
+def test_zero_rows_from_verified_source_is_reported_as_error(tmp_path, monkeypatch):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    f = raw / "x.raw"
+    f.write_text("Renamed,Columns,Here\na,2024-01-01,1\n", encoding="utf-8")
+    meta = {"url": "https://example.org/x.csv", "retrieved_at": NOW.isoformat(),
+            "sha256": SHA, "bytes": 1, "path": str(f)}
+    monkeypatch.setattr(collect, "snapshot", lambda url, d: meta)
+    src = {"id": "s", "enabled": True, "url": "https://example.org/x.csv", "record_url": URL,
+           "license_checked": True, "verified_by": "t", "metric": "m", "unit": "u",
+           "columns": {"model": "Model", "released": "Date", "value": "Value"}}
+    cfg = tmp_path / "sources.json"
+    cfg.write_text(json.dumps({"sources": [src]}), encoding="utf-8")
+    obs, report = collect.run_all(cfg, raw)
+    assert obs == [] and report[0]["status"] == "error" and "0행" in report[0]["error"]

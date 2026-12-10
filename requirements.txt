@@ -1,3 +1,4 @@
-numpy>=1.26
-pytest>=8.0
-pyyaml>=6.0
+# 버전을 고정해 재현성과 공급망 안전을 지킨다. 올릴 때는 Dependabot PR을 검토한 뒤 합친다.
+numpy==2.5.3
+pytest==9.1.1
+pyyaml==6.0.3
