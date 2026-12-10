@@ -1,5 +1,5 @@
 window.FORECAST = {
-  "generated_at": "2026-12-10T08:30:00.633995+00:00",
+  "generated_at": "2026-12-10T13:58:30.761475+00:00",
   "status": "ok",
   "definition_id": "agi-op-v1",
   "definition_statement": "이 시스템에서 'AGI 도달'은 다음 운영적 정의로 측정한다: 공개된 최상위 AI 시스템이, 숙련된 인간 전문가가 약 1개월(167 작업시간)에 걸쳐 수행하는 소프트웨어·연구 과제를 50% 성공률로 자율 완료하는 시점. 이는 AGI의 여러 정의 중 하나의 대리지표이며, 정의 자체가 학계에서 논쟁 중이다.",
@@ -83,7 +83,7 @@ window.FORECAST = {
   },
   "change_vs_previous": {
     "p50_shift_days": 0.0,
-    "previous_generated_at": "2026-12-10T07:48:19.209177+00:00"
+    "previous_generated_at": "2026-12-10T08:30:00.633995+00:00"
   },
   "sources": [
     {
@@ -122,17 +122,17 @@ window.FORECAST = {
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "cedf095bae6543363e46504b7dc56e519128e9936eb20989cc19b0084d9066bb"
+      "sha256": "20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff"
     },
     {
       "source": "epoch_gdpval_win_tie",
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "cedf095bae6543363e46504b7dc56e519128e9936eb20989cc19b0084d9066bb"
+      "sha256": "20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff"
     },
     {
-      "merged_new": 22,
+      "merged_new": 0,
       "conflicts": 0
     }
   ],
