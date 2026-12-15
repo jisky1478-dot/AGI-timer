@@ -454,6 +454,7 @@ benchmark_score,glm-5.4_max,2026-11-23,0.37,fraction,SimpleQA Verified,https://e
 benchmark_score,Ergo,2026-12-01,0.393,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-10T14:13:06.802713+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,Qwen4-35B-A3B_xhigh,2026-12-04,0.129,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-12T11:02:25.180992+00:00,3e67ff9f02b7e9b92c0fda477ac94536773c70ba2a52fcaf5bf366bfadefd744
 benchmark_score,muse-ember-1.1_max,2026-12-08,0.296,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-12T11:02:25.180992+00:00,3e67ff9f02b7e9b92c0fda477ac94536773c70ba2a52fcaf5bf366bfadefd744
+benchmark_score,gpt-6.3-astra_max,2026-12-11,0.764,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-15T15:24:38.000609+00:00,ee01a2485e5aaa29aee5a79a5a58a81b7a856d54061fda721a58867f9c5b4c17
 eci,LLaMA-13B,2023-02-24,86.03,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,LLaMA-33B,2023-02-24,97.02,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,LLaMA-65B,2023-02-24,101.9,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
