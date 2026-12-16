@@ -1,5 +1,5 @@
 window.FORECAST = {
-  "generated_at": "2026-12-15T15:24:35.637226+00:00",
+  "generated_at": "2026-12-16T09:29:49.170510+00:00",
   "status": "ok",
   "definition_id": "agi-op-v1",
   "definition_statement": "이 시스템에서 'AGI 도달'은 다음 운영적 정의로 측정한다: 공개된 최상위 AI 시스템이, 숙련된 인간 전문가가 약 1개월(167 작업시간)에 걸쳐 수행하는 소프트웨어·연구 과제를 50% 성공률로 자율 완료하는 시점. 이는 AGI의 여러 정의 중 하나의 대리지표이며, 정의 자체가 학계에서 논쟁 중이다.",
@@ -12,7 +12,7 @@ window.FORECAST = {
     "METR는 2026-11-20 보고서에서 TH1.1 과제 모음이 포화되었다고 밝혔고(시간 지평 페이지: '16시간 넘는 측정값은 신뢰하기 어렵다'), 2026-04-07 이후 공개된 모델은 이 자료에 없다. 167시간 기준은 이 과제 모음의 신뢰 범위 밖이므로, 이 정의의 날짜는 2026년 4월까지의 추세를 연장한 값이다. 같은 기관의 TH1.1+TH2 결합 자료로 계산한 값은 아래 '논문 기준으로 보면' 지표에 있다."
   ],
   "horizon_year": 2100,
-  "n_observations": 1314,
+  "n_observations": 1316,
   "models": {
     "time_horizon": {
       "status": "ok",
@@ -84,7 +84,7 @@ window.FORECAST = {
   },
   "change_vs_previous": {
     "p50_shift_days": 0.0,
-    "previous_generated_at": "2026-12-14T09:30:19.700115+00:00"
+    "previous_generated_at": "2026-12-15T15:24:35.637226+00:00"
   },
   "sources": [
     {
@@ -101,6 +101,11 @@ window.FORECAST = {
       "url": "https://epoch.ai/benchmarks/eci",
       "sha256": "3e67ff9f02b7e9b92c0fda477ac94536773c70ba2a52fcaf5bf366bfadefd744",
       "retrieved_at": "2026-12-12T11:02:25.379627+00:00"
+    },
+    {
+      "url": "https://epoch.ai/benchmarks/eci",
+      "sha256": "5f5c04c9258585351013a8dff4329da8dff107063524aff06ec6d6f7aa1111fc",
+      "retrieved_at": "2026-12-16T09:29:50.353032+00:00"
     },
     {
       "url": "https://epoch.ai/benchmarks/gdpval",
@@ -163,14 +168,14 @@ window.FORECAST = {
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "ee01a2485e5aaa29aee5a79a5a58a81b7a856d54061fda721a58867f9c5b4c17"
+      "sha256": "5f5c04c9258585351013a8dff4329da8dff107063524aff06ec6d6f7aa1111fc"
     },
     {
       "source": "epoch_gdpval_win_tie",
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "ee01a2485e5aaa29aee5a79a5a58a81b7a856d54061fda721a58867f9c5b4c17"
+      "sha256": "5f5c04c9258585351013a8dff4329da8dff107063524aff06ec6d6f7aa1111fc"
     },
     {
       "source": "metr_th_combined_q4_2026",
@@ -184,32 +189,32 @@ window.FORECAST = {
       "status": "ok",
       "rows": 317,
       "skipped_rows": 0,
-      "sha256": "ee01a2485e5aaa29aee5a79a5a58a81b7a856d54061fda721a58867f9c5b4c17"
+      "sha256": "5f5c04c9258585351013a8dff4329da8dff107063524aff06ec6d6f7aa1111fc"
     },
     {
       "source": "epoch_simpleqa_verified",
       "status": "ok",
       "rows": 119,
       "skipped_rows": 0,
-      "sha256": "ee01a2485e5aaa29aee5a79a5a58a81b7a856d54061fda721a58867f9c5b4c17"
+      "sha256": "5f5c04c9258585351013a8dff4329da8dff107063524aff06ec6d6f7aa1111fc"
     },
     {
       "source": "epoch_remote_labor_index",
       "status": "ok",
       "rows": 21,
       "skipped_rows": 0,
-      "sha256": "ee01a2485e5aaa29aee5a79a5a58a81b7a856d54061fda721a58867f9c5b4c17"
+      "sha256": "5f5c04c9258585351013a8dff4329da8dff107063524aff06ec6d6f7aa1111fc"
     },
     {
       "source": "epoch_capabilities_index",
       "status": "ok",
-      "rows": 269,
+      "rows": 271,
       "skipped_rows": 0,
-      "sha256": "ee01a2485e5aaa29aee5a79a5a58a81b7a856d54061fda721a58867f9c5b4c17"
+      "sha256": "5f5c04c9258585351013a8dff4329da8dff107063524aff06ec6d6f7aa1111fc"
     },
     {
-      "merged_new": 1,
-      "conflicts": 261
+      "merged_new": 2,
+      "conflicts": 276
     }
   ],
   "attributions": [
@@ -320,7 +325,7 @@ window.FORECAST = {
     },
     "latest_cost_ratio": 1.345,
     "last_observation_date": "2025-12-11",
-    "data_age_days": 369,
+    "data_age_days": 370,
     "assist_crossing": {
       "status": "reached",
       "p10": 2025.287,
@@ -907,13 +912,35 @@ window.FORECAST = {
     "models": [
       {
         "rank": 1,
+        "model": "GPT-6.3 Astra",
+        "organization": "OpenAI",
+        "released": "2026-12-11",
+        "eci": 174.91,
+        "eci_ci": [
+          170.94,
+          179.3
+        ],
+        "scores": {
+          "simpleqa_verified": {
+            "value": 0.764,
+            "model_version": "gpt-6.3-astra_max"
+          },
+          "frontiermath": {
+            "value": 0.9438596491228071,
+            "model_version": "gpt-6.3-astra_max"
+          }
+        },
+        "metr_horizon_minutes": null
+      },
+      {
+        "rank": 2,
         "model": "Claude Fable 5.2",
         "organization": "Anthropic",
         "released": "2026-11-09",
-        "eci": 172.35,
+        "eci": 172.26,
         "eci_ci": [
-          169.23,
-          175.91
+          169.14,
+          175.77
         ],
         "scores": {
           "arc_agi_2": {
@@ -936,14 +963,14 @@ window.FORECAST = {
         "metr_horizon_minutes": null
       },
       {
-        "rank": 2,
+        "rank": 3,
         "model": "GPT-6.2 Astra",
         "organization": "OpenAI",
         "released": "2026-11-17",
-        "eci": 170.77,
+        "eci": 170.58,
         "eci_ci": [
-          167.75,
-          174.29
+          167.57,
+          173.95
         ],
         "scores": {
           "arc_agi_2": {
@@ -962,14 +989,14 @@ window.FORECAST = {
         "metr_horizon_minutes": null
       },
       {
-        "rank": 3,
+        "rank": 4,
         "model": "Gemini 4 Neon",
         "organization": "Google DeepMind",
         "released": "2026-11-18",
-        "eci": 170.75,
+        "eci": 170.44,
         "eci_ci": [
-          167.7,
-          174.28
+          167.4,
+          173.75
         ],
         "scores": {
           "arc_agi_2": {
@@ -988,14 +1015,14 @@ window.FORECAST = {
         "metr_horizon_minutes": null
       },
       {
-        "rank": 4,
+        "rank": 5,
         "model": "GPT-6 Astra",
         "organization": "OpenAI",
         "released": "2026-09-03",
-        "eci": 168.5,
+        "eci": 168.35,
         "eci_ci": [
-          165.84,
-          171.53
+          165.68,
+          171.36
         ],
         "scores": {
           "arc_agi_2": {
@@ -1022,14 +1049,14 @@ window.FORECAST = {
         "metr_horizon_minutes": 2416.33
       },
       {
-        "rank": 5,
+        "rank": 6,
         "model": "Gemini 4 Carbon",
         "organization": "Google DeepMind",
         "released": "2026-11-10",
-        "eci": 168.45,
+        "eci": 168.29,
         "eci_ci": [
-          165.69,
-          171.67
+          165.53,
+          171.41
         ],
         "scores": {
           "arc_agi_2": {
@@ -1052,14 +1079,14 @@ window.FORECAST = {
         "metr_horizon_minutes": null
       },
       {
-        "rank": 6,
+        "rank": 7,
         "model": "GPT-6.1 Sol",
         "organization": "OpenAI",
         "released": "2026-09-29",
-        "eci": 167.96,
+        "eci": 167.89,
         "eci_ci": [
-          165.22,
-          171.05
+          165.24,
+          170.91
         ],
         "scores": {
           "arc_agi_2": {
@@ -1078,14 +1105,14 @@ window.FORECAST = {
         "metr_horizon_minutes": null
       },
       {
-        "rank": 7,
+        "rank": 8,
         "model": "Claude Opus 5.5",
         "organization": "Anthropic",
         "released": "2026-09-22",
-        "eci": 167.89,
+        "eci": 167.79,
         "eci_ci": [
-          165.29,
-          170.88
+          165.12,
+          170.78
         ],
         "scores": {
           "arc_agi_2": {
@@ -1108,14 +1135,14 @@ window.FORECAST = {
         "metr_horizon_minutes": 2337.38
       },
       {
-        "rank": 8,
+        "rank": 9,
         "model": "GPT-6.2 Sol",
         "organization": "OpenAI",
         "released": "2026-11-17",
-        "eci": 167.58,
+        "eci": 167.49,
         "eci_ci": [
-          164.86,
-          170.73
+          164.71,
+          170.53
         ],
         "scores": {
           "arc_agi_2": {
@@ -1134,14 +1161,14 @@ window.FORECAST = {
         "metr_horizon_minutes": null
       },
       {
-        "rank": 9,
+        "rank": 10,
         "model": "GPT-6.1 Terra",
         "organization": "OpenAI",
         "released": "2026-10-26",
-        "eci": 166.79,
+        "eci": 166.65,
         "eci_ci": [
-          164.14,
-          169.84
+          164.06,
+          169.57
         ],
         "scores": {
           "simpleqa_verified": {
@@ -1154,48 +1181,14 @@ window.FORECAST = {
           }
         },
         "metr_horizon_minutes": null
-      },
-      {
-        "rank": 10,
-        "model": "Claude Fable 5.1",
-        "organization": "Anthropic",
-        "released": "2026-09-01",
-        "eci": 166.37,
-        "eci_ci": [
-          163.97,
-          169.13
-        ],
-        "scores": {
-          "arc_agi_2": {
-            "value": 0.9,
-            "model_version": "claude-fable-5-1_max"
-          },
-          "simpleqa_verified": {
-            "value": 0.708,
-            "model_version": "claude-fable-5-1_max"
-          },
-          "rli": {
-            "value": 0.17920000000000003,
-            "model_version": "claude-fable-5-1_unknown"
-          },
-          "frontiermath": {
-            "value": 0.9017543859649123,
-            "model_version": "claude-fable-5-1_max"
-          },
-          "hle": {
-            "value": 0.465,
-            "model_version": "claude-fable-5-1_xhigh"
-          }
-        },
-        "metr_horizon_minutes": 1812.89
       }
     ],
     "note": "ECI는 여러 벤치마크를 하나로 묶은 지수이며 사람 기준선에 맞춘 척도가 아니다. 벤치마크 칸은 같은 모델 계열의 여러 설정(추론 강도 등) 가운데 최고 점수이고, 빈칸은 Epoch 자료에 값이 없다는 뜻이다.",
     "source": {
       "url": "https://epoch.ai/data/benchmark_data.zip",
       "record_url": "https://epoch.ai/benchmarks",
-      "sha256": "ee01a2485e5aaa29aee5a79a5a58a81b7a856d54061fda721a58867f9c5b4c17",
-      "retrieved_at": "2026-12-15T15:24:38.407170+00:00"
+      "sha256": "5f5c04c9258585351013a8dff4329da8dff107063524aff06ec6d6f7aa1111fc",
+      "retrieved_at": "2026-12-16T09:29:50.353032+00:00"
     }
   }
 };
