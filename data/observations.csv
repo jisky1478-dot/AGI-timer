@@ -222,6 +222,7 @@ benchmark_score,claude-opus-4-8_low,2026-05-28,0.6222,fraction,ARC-AGI-2,https:/
 benchmark_score,claude-opus-4-8_max,2026-05-28,0.53,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-10T14:13:06.802713+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,claude-opus-4-8_medium,2026-05-28,0.7167,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-10T14:13:06.329851+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,claude-opus-4-8_unknown,2026-05-28,0.0833,fraction,Remote Labor Index,https://epoch.ai/benchmarks/remote-labor-index,2026-12-10T14:13:07.085201+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
+benchmark_score,gemma-4-31B-it-qat-w4a16-ct,2026-06-05,0.102,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-17T01:46:28.657699+00:00,72cbe1d35659580d47211f045d4f70e1ac62c5d0c47a5ebcd8c69d3da4d3ab91
 benchmark_score,claude-fable-5,2026-06-09,0.161,fraction,Remote Labor Index,https://epoch.ai/benchmarks/remote-labor-index,2026-12-10T14:13:07.085201+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,claude-fable-5_high,2026-06-09,0.875,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-10T14:13:06.329851+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,claude-fable-5_low,2026-06-09,0.7680555555555555,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-10T14:13:06.329851+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
@@ -664,6 +665,7 @@ eci,Claude Opus 4.8,2026-05-28,159.71,index,ECI,https://epoch.ai/benchmarks/eci,
 eci,MiniMax-M3,2026-06-01,147.81,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,Qwen3.7-Plus,2026-06-02,147.9,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,Nemotron 3 Ultra,2026-06-04,146.97,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
+eci,Gemma 4 31B IT QAT,2026-06-05,146.34,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-17T01:46:29.060181+00:00,72cbe1d35659580d47211f045d4f70e1ac62c5d0c47a5ebcd8c69d3da4d3ab91
 eci,Claude Fable 5,2026-06-09,163.93,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,Kimi K2.7 Code,2026-06-12,151.11,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,GLM-5.2,2026-06-16,153.02,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
