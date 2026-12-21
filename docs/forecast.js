@@ -1,5 +1,5 @@
 window.FORECAST = {
-  "generated_at": "2026-12-19T23:52:20.207869+00:00",
+  "generated_at": "2026-12-21T00:23:01.106319+00:00",
   "status": "ok",
   "definition_id": "agi-op-v1",
   "definition_statement": "이 시스템에서 'AGI 도달'은 다음 운영적 정의로 측정한다: 공개된 최상위 AI 시스템이, 숙련된 인간 전문가가 약 1개월(167 작업시간)에 걸쳐 수행하는 소프트웨어·연구 과제를 50% 성공률로 자율 완료하는 시점. 이는 AGI의 여러 정의 중 하나의 대리지표이며, 정의 자체가 학계에서 논쟁 중이다.",
@@ -12,7 +12,7 @@ window.FORECAST = {
     "METR는 2026-11-20 보고서에서 TH1.1 과제 모음이 포화되었다고 밝혔고(시간 지평 페이지: '16시간 넘는 측정값은 신뢰하기 어렵다'), 2026-04-07 이후 공개된 모델은 이 자료에 없다. 167시간 기준은 이 과제 모음의 신뢰 범위 밖이므로, 이 정의의 날짜는 2026년 4월까지의 추세를 연장한 값이다. 같은 기관의 TH1.1+TH2 결합 자료로 계산한 값은 아래 '논문 기준으로 보면' 지표에 있다."
   ],
   "horizon_year": 2100,
-  "n_observations": 1331,
+  "n_observations": 1333,
   "models": {
     "time_horizon": {
       "status": "ok",
@@ -84,7 +84,7 @@ window.FORECAST = {
   },
   "change_vs_previous": {
     "p50_shift_days": 0.0,
-    "previous_generated_at": "2026-12-19T00:26:58.630345+00:00"
+    "previous_generated_at": "2026-12-19T23:52:20.207869+00:00"
   },
   "sources": [
     {
@@ -164,6 +164,11 @@ window.FORECAST = {
     },
     {
       "url": "https://epoch.ai/benchmarks/simpleqa-verified",
+      "sha256": "bd6474487a88ad5feee8eab035fe6b31701893d9c4da14e68711678b553b7af0",
+      "retrieved_at": "2026-12-21T00:23:01.974343+00:00"
+    },
+    {
+      "url": "https://epoch.ai/benchmarks/simpleqa-verified",
       "sha256": "ee01a2485e5aaa29aee5a79a5a58a81b7a856d54061fda721a58867f9c5b4c17",
       "retrieved_at": "2026-12-15T15:24:38.000609+00:00"
     },
@@ -208,14 +213,14 @@ window.FORECAST = {
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "5002d1cf97cec7239c5ec960adc1f4668afc685d59b8327e5dc36fc2bb63d73f"
+      "sha256": "bd6474487a88ad5feee8eab035fe6b31701893d9c4da14e68711678b553b7af0"
     },
     {
       "source": "epoch_gdpval_win_tie",
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "5002d1cf97cec7239c5ec960adc1f4668afc685d59b8327e5dc36fc2bb63d73f"
+      "sha256": "bd6474487a88ad5feee8eab035fe6b31701893d9c4da14e68711678b553b7af0"
     },
     {
       "source": "metr_th_combined_q4_2026",
@@ -229,31 +234,31 @@ window.FORECAST = {
       "status": "ok",
       "rows": 322,
       "skipped_rows": 0,
-      "sha256": "5002d1cf97cec7239c5ec960adc1f4668afc685d59b8327e5dc36fc2bb63d73f"
+      "sha256": "bd6474487a88ad5feee8eab035fe6b31701893d9c4da14e68711678b553b7af0"
     },
     {
       "source": "epoch_simpleqa_verified",
       "status": "ok",
-      "rows": 120,
+      "rows": 122,
       "skipped_rows": 0,
-      "sha256": "5002d1cf97cec7239c5ec960adc1f4668afc685d59b8327e5dc36fc2bb63d73f"
+      "sha256": "bd6474487a88ad5feee8eab035fe6b31701893d9c4da14e68711678b553b7af0"
     },
     {
       "source": "epoch_remote_labor_index",
       "status": "ok",
       "rows": 22,
       "skipped_rows": 0,
-      "sha256": "5002d1cf97cec7239c5ec960adc1f4668afc685d59b8327e5dc36fc2bb63d73f"
+      "sha256": "bd6474487a88ad5feee8eab035fe6b31701893d9c4da14e68711678b553b7af0"
     },
     {
       "source": "epoch_capabilities_index",
       "status": "ok",
       "rows": 273,
       "skipped_rows": 0,
-      "sha256": "5002d1cf97cec7239c5ec960adc1f4668afc685d59b8327e5dc36fc2bb63d73f"
+      "sha256": "bd6474487a88ad5feee8eab035fe6b31701893d9c4da14e68711678b553b7af0"
     },
     {
-      "merged_new": 0,
+      "merged_new": 2,
       "conflicts": 272
     }
   ],
@@ -365,7 +370,7 @@ window.FORECAST = {
     },
     "latest_cost_ratio": 1.345,
     "last_observation_date": "2025-12-11",
-    "data_age_days": 373,
+    "data_age_days": 375,
     "assist_crossing": {
       "status": "reached",
       "p10": 2025.287,
@@ -688,16 +693,16 @@ window.FORECAST = {
           "https://arxiv.org/abs/2510.18212",
           "https://epoch.ai/benchmarks/simpleqa-verified"
         ],
-        "n_obs": 122,
+        "n_obs": 124,
         "best": {
           "model": "claude-fable-5-2_max",
           "released": "2026-11-09",
           "value": 0.94
         },
         "latest": {
-          "model": "mistral-5-0-flash_max",
-          "released": "2026-12-17",
-          "value": 0.296
+          "model": "Muse-Glimmer-1.5-30B_xhigh",
+          "released": "2026-12-18",
+          "value": 0.125
         },
         "frontier": [
           {
@@ -1235,8 +1240,8 @@ window.FORECAST = {
     "source": {
       "url": "https://epoch.ai/data/benchmark_data.zip",
       "record_url": "https://epoch.ai/benchmarks",
-      "sha256": "5002d1cf97cec7239c5ec960adc1f4668afc685d59b8327e5dc36fc2bb63d73f",
-      "retrieved_at": "2026-12-19T23:52:21.633511+00:00"
+      "sha256": "bd6474487a88ad5feee8eab035fe6b31701893d9c4da14e68711678b553b7af0",
+      "retrieved_at": "2026-12-21T00:23:02.162089+00:00"
     }
   }
 };
