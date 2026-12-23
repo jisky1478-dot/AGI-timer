@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T02:39:50.909974+00:00",
+  "generated_at": "2026-12-23T01:21:03.995019+00:00",
   "status": "ok",
   "definition_id": "agi-op-v1",
   "definition_statement": "이 시스템에서 'AGI 도달'은 다음 운영적 정의로 측정한다: 공개된 최상위 AI 시스템이, 숙련된 인간 전문가가 약 1개월(167 작업시간)에 걸쳐 수행하는 소프트웨어·연구 과제를 50% 성공률로 자율 완료하는 시점. 이는 AGI의 여러 정의 중 하나의 대리지표이며, 정의 자체가 학계에서 논쟁 중이다.",
@@ -12,7 +12,7 @@
     "METR는 2026-11-20 보고서에서 TH1.1 과제 모음이 포화되었다고 밝혔고(시간 지평 페이지: '16시간 넘는 측정값은 신뢰하기 어렵다'), 2026-04-07 이후 공개된 모델은 이 자료에 없다. 167시간 기준은 이 과제 모음의 신뢰 범위 밖이므로, 이 정의의 날짜는 2026년 4월까지의 추세를 연장한 값이다. 같은 기관의 TH1.1+TH2 결합 자료로 계산한 값은 아래 '논문 기준으로 보면' 지표에 있다."
   ],
   "horizon_year": 2100,
-  "n_observations": 1353,
+  "n_observations": 1364,
   "models": {
     "time_horizon": {
       "status": "ok",
@@ -84,7 +84,7 @@
   },
   "change_vs_previous": {
     "p50_shift_days": 0.0,
-    "previous_generated_at": "2026-12-21T00:23:01.106319+00:00"
+    "previous_generated_at": "2026-12-22T02:39:50.909974+00:00"
   },
   "sources": [
     {
@@ -96,6 +96,11 @@
       "url": "https://epoch.ai/benchmarks/arc-agi-2",
       "sha256": "20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff",
       "retrieved_at": "2026-12-10T14:13:06.329851+00:00"
+    },
+    {
+      "url": "https://epoch.ai/benchmarks/arc-agi-2",
+      "sha256": "b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f",
+      "retrieved_at": "2026-12-23T01:21:05.450391+00:00"
     },
     {
       "url": "https://epoch.ai/benchmarks/arc-agi-2",
@@ -174,6 +179,11 @@
     },
     {
       "url": "https://epoch.ai/benchmarks/simpleqa-verified",
+      "sha256": "b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f",
+      "retrieved_at": "2026-12-23T01:21:05.613328+00:00"
+    },
+    {
+      "url": "https://epoch.ai/benchmarks/simpleqa-verified",
       "sha256": "bd6474487a88ad5feee8eab035fe6b31701893d9c4da14e68711678b553b7af0",
       "retrieved_at": "2026-12-21T00:23:01.974343+00:00"
     },
@@ -223,14 +233,14 @@
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719"
+      "sha256": "b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f"
     },
     {
       "source": "epoch_gdpval_win_tie",
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719"
+      "sha256": "b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f"
     },
     {
       "source": "metr_th_combined_q4_2026",
@@ -242,33 +252,33 @@
     {
       "source": "epoch_arc_agi_2",
       "status": "ok",
-      "rows": 322,
+      "rows": 332,
       "skipped_rows": 0,
-      "sha256": "72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719"
+      "sha256": "b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f"
     },
     {
       "source": "epoch_simpleqa_verified",
       "status": "ok",
-      "rows": 126,
+      "rows": 127,
       "skipped_rows": 0,
-      "sha256": "72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719"
+      "sha256": "b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f"
     },
     {
       "source": "epoch_remote_labor_index",
       "status": "ok",
       "rows": 22,
       "skipped_rows": 0,
-      "sha256": "72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719"
+      "sha256": "b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f"
     },
     {
       "source": "epoch_capabilities_index",
       "status": "ok",
       "rows": 289,
       "skipped_rows": 0,
-      "sha256": "72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719"
+      "sha256": "b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f"
     },
     {
-      "merged_new": 20,
+      "merged_new": 11,
       "conflicts": 281
     }
   ],
@@ -380,7 +390,7 @@
     },
     "latest_cost_ratio": 1.345,
     "last_observation_date": "2025-12-11",
-    "data_age_days": 376,
+    "data_age_days": 377,
     "assist_crossing": {
       "status": "reached",
       "p10": 2025.287,
@@ -571,16 +581,16 @@
           "https://arxiv.org/abs/2505.11831",
           "https://arxiv.org/abs/2510.18212"
         ],
-        "n_obs": 300,
+        "n_obs": 310,
         "best": {
           "model": "gpt-6.2-astra_max",
           "released": "2026-11-17",
           "value": 0.9583333333333335
         },
         "latest": {
-          "model": "gpt-6.3-astra_xhigh",
-          "released": "2026-12-11",
-          "value": 0.9416666666666668
+          "model": "claude-sonnet-5-6_xhigh",
+          "released": "2026-12-21",
+          "value": 0.8916666666666667
         },
         "frontier": [
           {
@@ -703,7 +713,7 @@
           "https://arxiv.org/abs/2510.18212",
           "https://epoch.ai/benchmarks/simpleqa-verified"
         ],
-        "n_obs": 128,
+        "n_obs": 129,
         "best": {
           "model": "claude-fable-5-2_max",
           "released": "2026-11-09",
@@ -1250,8 +1260,8 @@
     "source": {
       "url": "https://epoch.ai/data/benchmark_data.zip",
       "record_url": "https://epoch.ai/benchmarks",
-      "sha256": "72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719",
-      "retrieved_at": "2026-12-22T02:39:52.367067+00:00"
+      "sha256": "b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f",
+      "retrieved_at": "2026-12-23T01:21:05.909452+00:00"
     }
   }
 }
