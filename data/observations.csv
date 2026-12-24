@@ -152,12 +152,19 @@ benchmark_score,gpt-5.2-pro-2025-12-11_high,2025-12-11,0.5416,fraction,ARC-AGI-2
 benchmark_score,gpt-5.2-pro-2025-12-11_medium,2025-12-11,0.3847,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-10T14:13:06.329851+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,gemini-3-flash-preview,2025-12-17,0.3361,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-10T14:13:06.329851+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,gemini-3-flash-preview_high,2025-12-17,0.668,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-10T14:13:06.802713+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
+benchmark_score,gemini-3-flash-preview_low,2025-12-17,0.0125,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-24T01:25:23.603462+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
+benchmark_score,gemini-3-flash-preview_medium,2025-12-17,0.1278,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-24T01:25:23.603462+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
+benchmark_score,gemini-3-flash-preview_minimal,2025-12-17,0.0333,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-24T01:25:23.603462+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
 benchmark_score,seed-1.8_high,2025-12-18,0.208,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-10T14:13:06.802713+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,glm-4.7,2025-12-22,0.322,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-10T14:13:06.802713+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,kimi-k2.5,2026-01-27,0.11810000000000001,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-10T14:13:06.329851+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,kimi-k2.5,2026-01-27,0.343,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-10T14:13:06.802713+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,claude-opus-4-6_120K,2026-02-05,0.6917,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-10T14:13:06.329851+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
+benchmark_score,claude-opus-4-6_high,2026-02-05,0.6917,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-24T01:25:23.603462+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
+benchmark_score,claude-opus-4-6_low,2026-02-05,0.6458,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-24T01:25:23.603462+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
 benchmark_score,claude-opus-4-6_max,2026-02-05,0.47,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-10T14:13:06.802713+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
+benchmark_score,claude-opus-4-6_max,2026-02-05,0.6875,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-24T01:25:23.603462+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
+benchmark_score,claude-opus-4-6_medium,2026-02-05,0.6625,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-24T01:25:23.603462+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
 benchmark_score,claude-opus-4-6_unknown,2026-02-05,0.0417,fraction,Remote Labor Index,https://epoch.ai/benchmarks/remote-labor-index,2026-12-10T14:13:07.085201+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,glm-5,2026-02-11,0.0486,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-10T14:13:06.329851+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 benchmark_score,MiniMax-M2.5,2026-02-12,0.0486,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-10T14:13:06.329851+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
@@ -769,8 +776,11 @@ eci,Muse Ember 1.1,2026-12-08,160.3,index,ECI,https://epoch.ai/benchmarks/eci,20
 eci,GPT-6.3 Astra,2026-12-11,174.91,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-16T09:29:50.353032+00:00,5f5c04c9258585351013a8dff4329da8dff107063524aff06ec6d6f7aa1111fc
 eci,Mistral 5 Flash Preview,2026-12-17,160.37,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-19T00:27:00.034212+00:00,0cb191a5006fbf55ea3b7ad41f6e019d75e258f698fa0ce42c6f0de16b03b924
 eci,Mistral 5 Nano Preview,2026-12-17,157.19,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-22T02:39:52.367067+00:00,72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719
+eci,Gemini Helium,2026-12-18,166.72,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-24T01:25:23.896495+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
 eci,Muse Glimmer 1.5,2026-12-18,156.34,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-22T02:39:52.367067+00:00,72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719
 eci,Muse Glimmer 1.5 INT4,2026-12-18,154.73,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-22T02:39:52.367067+00:00,72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719
+eci,Claude Opus 5.6,2026-12-21,174.7,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-24T01:25:23.896495+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
+eci,Claude Sonnet 5.6,2026-12-21,168.94,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-24T01:25:23.896495+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
 eci,GPT-Ada,2026-12-21,177.39,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-22T02:39:52.367067+00:00,72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719
 time_horizon_minutes,gpt2,2019-02-14,0.053778,minutes,METR-Horizon-v1.1,https://metr.org/time-horizons/,2026-12-10T07:44:52.642056+00:00,aae31902b0519a4da73e16643915e5e8aca13cd3315c3aac893ce3d6dfe92ad9
 time_horizon_minutes,davinci_002,2020-05-28,0.144057,minutes,METR-Horizon-v1.1,https://metr.org/time-horizons/,2026-12-10T07:44:52.642056+00:00,aae31902b0519a4da73e16643915e5e8aca13cd3315c3aac893ce3d6dfe92ad9
