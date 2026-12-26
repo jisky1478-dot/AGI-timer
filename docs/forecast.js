@@ -1,5 +1,5 @@
 window.FORECAST = {
-  "generated_at": "2026-12-25T01:17:47.106472+00:00",
+  "generated_at": "2026-12-26T01:07:43.650991+00:00",
   "status": "ok",
   "definition_id": "agi-op-v1",
   "definition_statement": "이 시스템에서 'AGI 도달'은 다음 운영적 정의로 측정한다: 공개된 최상위 AI 시스템이, 숙련된 인간 전문가가 약 1개월(167 작업시간)에 걸쳐 수행하는 소프트웨어·연구 과제를 50% 성공률로 자율 완료하는 시점. 이는 AGI의 여러 정의 중 하나의 대리지표이며, 정의 자체가 학계에서 논쟁 중이다.",
@@ -84,7 +84,7 @@ window.FORECAST = {
   },
   "change_vs_previous": {
     "p50_shift_days": 0.0,
-    "previous_generated_at": "2026-12-24T01:25:22.973385+00:00"
+    "previous_generated_at": "2026-12-25T01:17:47.106472+00:00"
   },
   "sources": [
     {
@@ -243,14 +243,14 @@ window.FORECAST = {
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "92cbf7a3b4e281fb8d0853944a74cd356ae8a085018ca730841eb6716252c75e"
+      "sha256": "08e3255415f1c1333099286a9ebedf32a4fbe46b253c9568b72baf69696f0d78"
     },
     {
       "source": "epoch_gdpval_win_tie",
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "92cbf7a3b4e281fb8d0853944a74cd356ae8a085018ca730841eb6716252c75e"
+      "sha256": "08e3255415f1c1333099286a9ebedf32a4fbe46b253c9568b72baf69696f0d78"
     },
     {
       "source": "metr_th_combined_q4_2026",
@@ -264,28 +264,28 @@ window.FORECAST = {
       "status": "ok",
       "rows": 331,
       "skipped_rows": 0,
-      "sha256": "92cbf7a3b4e281fb8d0853944a74cd356ae8a085018ca730841eb6716252c75e"
+      "sha256": "08e3255415f1c1333099286a9ebedf32a4fbe46b253c9568b72baf69696f0d78"
     },
     {
       "source": "epoch_simpleqa_verified",
       "status": "ok",
       "rows": 127,
       "skipped_rows": 0,
-      "sha256": "92cbf7a3b4e281fb8d0853944a74cd356ae8a085018ca730841eb6716252c75e"
+      "sha256": "08e3255415f1c1333099286a9ebedf32a4fbe46b253c9568b72baf69696f0d78"
     },
     {
       "source": "epoch_remote_labor_index",
       "status": "ok",
       "rows": 22,
       "skipped_rows": 0,
-      "sha256": "92cbf7a3b4e281fb8d0853944a74cd356ae8a085018ca730841eb6716252c75e"
+      "sha256": "08e3255415f1c1333099286a9ebedf32a4fbe46b253c9568b72baf69696f0d78"
     },
     {
       "source": "epoch_capabilities_index",
       "status": "ok",
       "rows": 292,
       "skipped_rows": 0,
-      "sha256": "92cbf7a3b4e281fb8d0853944a74cd356ae8a085018ca730841eb6716252c75e"
+      "sha256": "08e3255415f1c1333099286a9ebedf32a4fbe46b253c9568b72baf69696f0d78"
     },
     {
       "merged_new": 0,
@@ -400,7 +400,7 @@ window.FORECAST = {
     },
     "latest_cost_ratio": 1.345,
     "last_observation_date": "2025-12-11",
-    "data_age_days": 379,
+    "data_age_days": 380,
     "assist_crossing": {
       "status": "reached",
       "p10": 2025.287,
@@ -1258,8 +1258,8 @@ window.FORECAST = {
     "source": {
       "url": "https://epoch.ai/data/benchmark_data.zip",
       "record_url": "https://epoch.ai/benchmarks",
-      "sha256": "92cbf7a3b4e281fb8d0853944a74cd356ae8a085018ca730841eb6716252c75e",
-      "retrieved_at": "2026-12-25T01:17:49.017321+00:00"
+      "sha256": "08e3255415f1c1333099286a9ebedf32a4fbe46b253c9568b72baf69696f0d78",
+      "retrieved_at": "2026-12-26T01:07:45.469156+00:00"
     }
   }
 };
