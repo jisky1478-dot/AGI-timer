@@ -1,5 +1,5 @@
 window.FORECAST = {
-  "generated_at": "2026-12-28T01:01:33.031750+00:00",
+  "generated_at": "2026-12-29T03:41:14.721045+00:00",
   "status": "ok",
   "definition_id": "agi-op-v1",
   "definition_statement": "이 시스템에서 'AGI 도달'은 다음 운영적 정의로 측정한다: 공개된 최상위 AI 시스템이, 숙련된 인간 전문가가 약 1개월(167 작업시간)에 걸쳐 수행하는 소프트웨어·연구 과제를 50% 성공률로 자율 완료하는 시점. 이는 AGI의 여러 정의 중 하나의 대리지표이며, 정의 자체가 학계에서 논쟁 중이다.",
@@ -12,7 +12,7 @@ window.FORECAST = {
     "METR는 2026-11-20 보고서에서 TH1.1 과제 모음이 포화되었다고 밝혔고(시간 지평 페이지: '16시간 넘는 측정값은 신뢰하기 어렵다'), 2026-04-07 이후 공개된 모델은 이 자료에 없다. 167시간 기준은 이 과제 모음의 신뢰 범위 밖이므로, 이 정의의 날짜는 2026년 4월까지의 추세를 연장한 값이다. 같은 기관의 TH1.1+TH2 결합 자료로 계산한 값은 아래 '논문 기준으로 보면' 지표에 있다."
   ],
   "horizon_year": 2100,
-  "n_observations": 1374,
+  "n_observations": 1378,
   "models": {
     "time_horizon": {
       "status": "ok",
@@ -84,7 +84,7 @@ window.FORECAST = {
   },
   "change_vs_previous": {
     "p50_shift_days": 0.0,
-    "previous_generated_at": "2026-12-27T00:41:53.848404+00:00"
+    "previous_generated_at": "2026-12-28T01:01:33.031750+00:00"
   },
   "sources": [
     {
@@ -101,6 +101,11 @@ window.FORECAST = {
       "url": "https://epoch.ai/benchmarks/arc-agi-2",
       "sha256": "20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff",
       "retrieved_at": "2026-12-10T14:13:06.329851+00:00"
+    },
+    {
+      "url": "https://epoch.ai/benchmarks/arc-agi-2",
+      "sha256": "5914a518ed14d10dd500dabca1c59a6bdef85f487fc76e369e47edbec37c148d",
+      "retrieved_at": "2026-12-29T03:41:15.896951+00:00"
     },
     {
       "url": "https://epoch.ai/benchmarks/arc-agi-2",
@@ -236,21 +241,21 @@ window.FORECAST = {
       "status": "ok",
       "rows": 550,
       "skipped_rows": 569,
-      "sha256": "0f6f82dbd88f7d74f10cac2969fb4e8d0ab35d75939b7a3a57839ee0acb201d0"
+      "sha256": "20be400a7d0426e1005fa88dc706104b11b946ab7a35e171fed4b114c9a39774"
     },
     {
       "source": "epoch_gdpval_win",
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "b177230b52d4b8238bdb2f21f03605b341e3cebd6166dbd8db410b79a6c68618"
+      "sha256": "5914a518ed14d10dd500dabca1c59a6bdef85f487fc76e369e47edbec37c148d"
     },
     {
       "source": "epoch_gdpval_win_tie",
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "b177230b52d4b8238bdb2f21f03605b341e3cebd6166dbd8db410b79a6c68618"
+      "sha256": "5914a518ed14d10dd500dabca1c59a6bdef85f487fc76e369e47edbec37c148d"
     },
     {
       "source": "metr_th_combined_q4_2026",
@@ -262,33 +267,33 @@ window.FORECAST = {
     {
       "source": "epoch_arc_agi_2",
       "status": "ok",
-      "rows": 331,
+      "rows": 335,
       "skipped_rows": 0,
-      "sha256": "b177230b52d4b8238bdb2f21f03605b341e3cebd6166dbd8db410b79a6c68618"
+      "sha256": "5914a518ed14d10dd500dabca1c59a6bdef85f487fc76e369e47edbec37c148d"
     },
     {
       "source": "epoch_simpleqa_verified",
       "status": "ok",
       "rows": 127,
       "skipped_rows": 0,
-      "sha256": "b177230b52d4b8238bdb2f21f03605b341e3cebd6166dbd8db410b79a6c68618"
+      "sha256": "5914a518ed14d10dd500dabca1c59a6bdef85f487fc76e369e47edbec37c148d"
     },
     {
       "source": "epoch_remote_labor_index",
       "status": "ok",
       "rows": 22,
       "skipped_rows": 0,
-      "sha256": "b177230b52d4b8238bdb2f21f03605b341e3cebd6166dbd8db410b79a6c68618"
+      "sha256": "5914a518ed14d10dd500dabca1c59a6bdef85f487fc76e369e47edbec37c148d"
     },
     {
       "source": "epoch_capabilities_index",
       "status": "ok",
-      "rows": 292,
+      "rows": 291,
       "skipped_rows": 0,
-      "sha256": "b177230b52d4b8238bdb2f21f03605b341e3cebd6166dbd8db410b79a6c68618"
+      "sha256": "5914a518ed14d10dd500dabca1c59a6bdef85f487fc76e369e47edbec37c148d"
     },
     {
-      "merged_new": 0,
+      "merged_new": 4,
       "conflicts": 289
     }
   ],
@@ -400,7 +405,7 @@ window.FORECAST = {
     },
     "latest_cost_ratio": 1.345,
     "last_observation_date": "2025-12-11",
-    "data_age_days": 382,
+    "data_age_days": 383,
     "assist_crossing": {
       "status": "reached",
       "p10": 2025.287,
@@ -591,7 +596,7 @@ window.FORECAST = {
           "https://arxiv.org/abs/2505.11831",
           "https://arxiv.org/abs/2510.18212"
         ],
-        "n_obs": 317,
+        "n_obs": 321,
         "best": {
           "model": "gpt-6.2-astra_max",
           "released": "2026-11-17",
@@ -990,9 +995,9 @@ window.FORECAST = {
         "model": "GPT-Ada",
         "organization": "OpenAI",
         "released": "2026-12-21",
-        "eci": 177.25,
+        "eci": 177.3,
         "eci_ci": [
-          172.55,
+          172.58,
           182.73
         ],
         "scores": {
@@ -1012,10 +1017,10 @@ window.FORECAST = {
         "model": "Claude Opus 5.6",
         "organization": "Anthropic",
         "released": "2026-12-21",
-        "eci": 174.7,
+        "eci": 175.79,
         "eci_ci": [
-          169.98,
-          180.18
+          171.18,
+          181.27
         ],
         "scores": {
           "arc_agi_2": {
@@ -1034,10 +1039,10 @@ window.FORECAST = {
         "model": "GPT-6.3 Astra",
         "organization": "OpenAI",
         "released": "2026-12-11",
-        "eci": 174.66,
+        "eci": 174.77,
         "eci_ci": [
-          170.54,
-          179.24
+          170.83,
+          179.43
         ],
         "scores": {
           "arc_agi_2": {
@@ -1060,10 +1065,10 @@ window.FORECAST = {
         "model": "Claude Fable 5.2",
         "organization": "Anthropic",
         "released": "2026-11-09",
-        "eci": 172.09,
+        "eci": 172.07,
         "eci_ci": [
-          168.64,
-          175.92
+          168.79,
+          175.84
         ],
         "scores": {
           "arc_agi_2": {
@@ -1090,10 +1095,10 @@ window.FORECAST = {
         "model": "GPT-6.2 Astra",
         "organization": "OpenAI",
         "released": "2026-11-17",
-        "eci": 171.04,
+        "eci": 171.05,
         "eci_ci": [
-          167.78,
-          174.69
+          167.82,
+          174.66
         ],
         "scores": {
           "arc_agi_2": {
@@ -1116,10 +1121,10 @@ window.FORECAST = {
         "model": "Gemini 4 Neon",
         "organization": "Google DeepMind",
         "released": "2026-11-18",
-        "eci": 170.89,
+        "eci": 170.86,
         "eci_ci": [
-          167.62,
-          174.55
+          167.81,
+          174.36
         ],
         "scores": {
           "arc_agi_2": {
@@ -1146,10 +1151,10 @@ window.FORECAST = {
         "model": "Gemini 4 Carbon",
         "organization": "Google DeepMind",
         "released": "2026-11-10",
-        "eci": 169.61,
+        "eci": 169.59,
         "eci_ci": [
-          166.55,
-          173.11
+          166.58,
+          172.98
         ],
         "scores": {
           "arc_agi_2": {
@@ -1178,8 +1183,8 @@ window.FORECAST = {
         "released": "2026-09-03",
         "eci": 169.43,
         "eci_ci": [
-          166.37,
-          172.84
+          166.43,
+          172.73
         ],
         "scores": {
           "arc_agi_2": {
@@ -1210,10 +1215,10 @@ window.FORECAST = {
         "model": "GPT-6.2 Sol",
         "organization": "OpenAI",
         "released": "2026-11-17",
-        "eci": 169.33,
+        "eci": 169.38,
         "eci_ci": [
-          166.13,
-          172.89
+          166.3,
+          172.78
         ],
         "scores": {
           "arc_agi_2": {
@@ -1236,10 +1241,10 @@ window.FORECAST = {
         "model": "Claude Sonnet 5.6",
         "organization": "Anthropic",
         "released": "2026-12-21",
-        "eci": 168.94,
+        "eci": 169.04,
         "eci_ci": [
-          165.36,
-          172.79
+          165.71,
+          172.82
         ],
         "scores": {
           "arc_agi_2": {
@@ -1258,8 +1263,8 @@ window.FORECAST = {
     "source": {
       "url": "https://epoch.ai/data/benchmark_data.zip",
       "record_url": "https://epoch.ai/benchmarks",
-      "sha256": "b177230b52d4b8238bdb2f21f03605b341e3cebd6166dbd8db410b79a6c68618",
-      "retrieved_at": "2026-12-28T01:01:34.460567+00:00"
+      "sha256": "5914a518ed14d10dd500dabca1c59a6bdef85f487fc76e369e47edbec37c148d",
+      "retrieved_at": "2026-12-29T03:41:16.405139+00:00"
     }
   }
 };
