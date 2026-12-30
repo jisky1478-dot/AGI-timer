@@ -494,6 +494,7 @@ benchmark_score,claude-sonnet-5-6_max,2026-12-21,0.9125,fraction,ARC-AGI-2,https
 benchmark_score,claude-sonnet-5-6_medium,2026-12-21,0.8458333333333333,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-23T01:21:05.450391+00:00,b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f
 benchmark_score,claude-sonnet-5-6_xhigh,2026-12-21,0.8916666666666667,fraction,ARC-AGI-2,https://epoch.ai/benchmarks/arc-agi-2,2026-12-23T01:21:05.450391+00:00,b722bbc274b901f8fd3c30b48eaa36b92c4caa18704b86710ccdbff17684326f
 benchmark_score,gpt-ada_max,2026-12-21,0.789,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-22T02:39:52.156909+00:00,72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719
+benchmark_score,kimi-k3.2-flash_max,2026-12-22,0.348,fraction,SimpleQA Verified,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-30T01:51:31.453883+00:00,4f00693fb3145966fc2c93d21a153960e289bd54a55f7642142ee8cd9813f43a
 eci,LLaMA-13B,2023-02-24,86.03,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,LLaMA-33B,2023-02-24,97.02,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,LLaMA-65B,2023-02-24,101.9,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
@@ -747,6 +748,7 @@ eci,Muse Spark 1.3,2026-09-02,158.05,index,ECI,https://epoch.ai/benchmarks/eci,2
 eci,GPT-6 Astra,2026-09-03,168.87,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,DeepSeek V4.1 Flash,2026-09-09,156.86,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,Grok 4.7,2026-09-21,156.21,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
+eci,MiMo-V2.6 Pro,2026-09-21,158.24,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-30T01:51:31.747965+00:00,4f00693fb3145966fc2c93d21a153960e289bd54a55f7642142ee8cd9813f43a
 eci,Claude Opus 5.5,2026-09-22,168.27,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,GPT-6 Luna,2026-09-22,156.36,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
 eci,GPT-6 Sol,2026-09-22,163.54,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-10T14:13:35.775175+00:00,20a5f5d5266cfa21b86dab9c80cdf61d1e28b4c31219ca3793ba03f8d6cc94ff
@@ -778,6 +780,7 @@ eci,Amazon Ergo,2026-12-01,157.76,index,ECI,https://epoch.ai/benchmarks/eci,2026
 eci,Qwen4-35B-A3B,2026-12-04,151.26,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-12T11:02:25.379627+00:00,3e67ff9f02b7e9b92c0fda477ac94536773c70ba2a52fcaf5bf366bfadefd744
 eci,Muse Ember 1.1,2026-12-08,160.3,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-12T11:02:25.379627+00:00,3e67ff9f02b7e9b92c0fda477ac94536773c70ba2a52fcaf5bf366bfadefd744
 eci,GPT-6.3 Astra,2026-12-11,174.91,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-16T09:29:50.353032+00:00,5f5c04c9258585351013a8dff4329da8dff107063524aff06ec6d6f7aa1111fc
+eci,DeepSeek V4.1 Flash 1214,2026-12-14,160.33,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-30T01:51:31.747965+00:00,4f00693fb3145966fc2c93d21a153960e289bd54a55f7642142ee8cd9813f43a
 eci,Mistral 5 Flash Preview,2026-12-17,160.37,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-19T00:27:00.034212+00:00,0cb191a5006fbf55ea3b7ad41f6e019d75e258f698fa0ce42c6f0de16b03b924
 eci,Mistral 5 Nano Preview,2026-12-17,157.19,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-22T02:39:52.367067+00:00,72e40e147801f1d923cf6aeec9c1eb01ea48b7d3b99dc9c792df0871a302f719
 eci,Gemini Helium,2026-12-18,166.72,index,ECI,https://epoch.ai/benchmarks/eci,2026-12-24T01:25:23.896495+00:00,1e446479b0c63220b77eaa9c3d2a4403ded2e2d893912472543ae8e3555066a3
