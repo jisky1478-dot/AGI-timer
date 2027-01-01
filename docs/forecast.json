@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T01:41:50.877817+00:00",
+  "generated_at": "2027-01-01T01:54:13.316444+00:00",
   "status": "ok",
   "definition_id": "agi-op-v1",
   "definition_statement": "이 시스템에서 'AGI 도달'은 다음 운영적 정의로 측정한다: 공개된 최상위 AI 시스템이, 숙련된 인간 전문가가 약 1개월(167 작업시간)에 걸쳐 수행하는 소프트웨어·연구 과제를 50% 성공률로 자율 완료하는 시점. 이는 AGI의 여러 정의 중 하나의 대리지표이며, 정의 자체가 학계에서 논쟁 중이다.",
@@ -12,7 +12,7 @@
     "METR는 2026-11-20 보고서에서 TH1.1 과제 모음이 포화되었다고 밝혔고(시간 지평 페이지: '16시간 넘는 측정값은 신뢰하기 어렵다'), 2026-04-07 이후 공개된 모델은 이 자료에 없다. 167시간 기준은 이 과제 모음의 신뢰 범위 밖이므로, 이 정의의 날짜는 2026년 4월까지의 추세를 연장한 값이다. 같은 기관의 TH1.1+TH2 결합 자료로 계산한 값은 아래 '논문 기준으로 보면' 지표에 있다."
   ],
   "horizon_year": 2100,
-  "n_observations": 1381,
+  "n_observations": 1382,
   "models": {
     "time_horizon": {
       "status": "ok",
@@ -84,7 +84,7 @@
   },
   "change_vs_previous": {
     "p50_shift_days": 0.0,
-    "previous_generated_at": "2026-12-30T01:51:30.359164+00:00"
+    "previous_generated_at": "2026-12-31T01:41:50.877817+00:00"
   },
   "sources": [
     {
@@ -219,6 +219,11 @@
     },
     {
       "url": "https://epoch.ai/data/ai-models",
+      "sha256": "31a51ee38e84995213a164554edc3bcd0dbbbc647e7c7a3d2d13a6c169895e20",
+      "retrieved_at": "2027-01-01T01:54:13.660332+00:00"
+    },
+    {
+      "url": "https://epoch.ai/data/ai-models",
       "sha256": "5e0ae390ff3dd5b13fdc623535d5f0ce35cb1449a8bb3906ad9baa6358eb3eda",
       "retrieved_at": "2026-12-10T07:44:53.072806+00:00"
     },
@@ -249,23 +254,23 @@
     {
       "source": "epoch_notable_models_compute",
       "status": "ok",
-      "rows": 550,
+      "rows": 551,
       "skipped_rows": 569,
-      "sha256": "20be400a7d0426e1005fa88dc706104b11b946ab7a35e171fed4b114c9a39774"
+      "sha256": "31a51ee38e84995213a164554edc3bcd0dbbbc647e7c7a3d2d13a6c169895e20"
     },
     {
       "source": "epoch_gdpval_win",
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "62e0b328d114c18942f510f42ee7dee2415e829eabc212a6bd68129c377dae96"
+      "sha256": "ab647c9e761b2239c62dda466fb8965714b00bd4d147d4192589013362364ab5"
     },
     {
       "source": "epoch_gdpval_win_tie",
       "status": "ok",
       "rows": 11,
       "skipped_rows": 0,
-      "sha256": "62e0b328d114c18942f510f42ee7dee2415e829eabc212a6bd68129c377dae96"
+      "sha256": "ab647c9e761b2239c62dda466fb8965714b00bd4d147d4192589013362364ab5"
     },
     {
       "source": "metr_th_combined_q4_2026",
@@ -279,31 +284,31 @@
       "status": "ok",
       "rows": 335,
       "skipped_rows": 0,
-      "sha256": "62e0b328d114c18942f510f42ee7dee2415e829eabc212a6bd68129c377dae96"
+      "sha256": "ab647c9e761b2239c62dda466fb8965714b00bd4d147d4192589013362364ab5"
     },
     {
       "source": "epoch_simpleqa_verified",
       "status": "ok",
       "rows": 128,
       "skipped_rows": 0,
-      "sha256": "62e0b328d114c18942f510f42ee7dee2415e829eabc212a6bd68129c377dae96"
+      "sha256": "ab647c9e761b2239c62dda466fb8965714b00bd4d147d4192589013362364ab5"
     },
     {
       "source": "epoch_remote_labor_index",
       "status": "ok",
       "rows": 22,
       "skipped_rows": 0,
-      "sha256": "62e0b328d114c18942f510f42ee7dee2415e829eabc212a6bd68129c377dae96"
+      "sha256": "ab647c9e761b2239c62dda466fb8965714b00bd4d147d4192589013362364ab5"
     },
     {
       "source": "epoch_capabilities_index",
       "status": "ok",
       "rows": 292,
       "skipped_rows": 0,
-      "sha256": "62e0b328d114c18942f510f42ee7dee2415e829eabc212a6bd68129c377dae96"
+      "sha256": "ab647c9e761b2239c62dda466fb8965714b00bd4d147d4192589013362364ab5"
     },
     {
-      "merged_new": 0,
+      "merged_new": 1,
       "conflicts": 292
     }
   ],
@@ -415,7 +420,7 @@
     },
     "latest_cost_ratio": 1.345,
     "last_observation_date": "2025-12-11",
-    "data_age_days": 385,
+    "data_age_days": 386,
     "assist_crossing": {
       "status": "reached",
       "p10": 2025.287,
@@ -1273,8 +1278,8 @@
     "source": {
       "url": "https://epoch.ai/data/benchmark_data.zip",
       "record_url": "https://epoch.ai/benchmarks",
-      "sha256": "62e0b328d114c18942f510f42ee7dee2415e829eabc212a6bd68129c377dae96",
-      "retrieved_at": "2026-12-31T01:41:51.879991+00:00"
+      "sha256": "ab647c9e761b2239c62dda466fb8965714b00bd4d147d4192589013362364ab5",
+      "retrieved_at": "2027-01-01T01:54:14.552442+00:00"
     }
   }
 }

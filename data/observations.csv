@@ -1380,3 +1380,4 @@ training_compute_flop,Ripple-65B Preview,2026-11-04,4.83717e+24,FLOP,,https://ep
 training_compute_flop,Inkling 2 Small,2026-11-05,2.13418e+23,FLOP,,https://epoch.ai/data/ai-models,2026-12-10T07:44:53.072806+00:00,5e0ae390ff3dd5b13fdc623535d5f0ce35cb1449a8bb3906ad9baa6358eb3eda
 training_compute_flop,Mistral 5 Flash Preview,2026-12-17,4.34e+24,FLOP,,https://epoch.ai/data/ai-models,2026-12-18T00:30:32.069402+00:00,b8a8b14d83474d072973262693948c76dc24f7396277fbc62be4b03737459fbe
 training_compute_flop,Mistral 5 Nano Preview,2026-12-17,8.44e+23,FLOP,,https://epoch.ai/data/ai-models,2026-12-18T00:30:32.069402+00:00,b8a8b14d83474d072973262693948c76dc24f7396277fbc62be4b03737459fbe
+training_compute_flop,Grok 5,2026-12-31,1.4e+26,FLOP,,https://epoch.ai/data/ai-models,2027-01-01T01:54:13.660332+00:00,31a51ee38e84995213a164554edc3bcd0dbbbc647e7c7a3d2d13a6c169895e20
